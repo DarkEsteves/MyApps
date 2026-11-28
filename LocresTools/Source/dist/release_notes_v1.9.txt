@@ -1,0 +1,57 @@
+v1.9 — 2026-05-24
+
+✨ Novidades
+
+  • Containers moverbotoes (itool/ctool/mtool) nas abas Importar,
+    Comparar e Merge — botões de acção laterais com Style 2 e Modo Transparente
+  • Gruvbox Dark integrado internamente — a app funciona sem pasta Themes/
+  • Todos os diálogos de guardar têm nome de ficheiro sugerido
+  • 33 temas corrigidos e adicionados: primeira letra maiúscula, sem underscores
+  • Sistema de logs centralizado (Error / Warning / Info) com entradas bilingues
+  • Validação de CSV antes de carregar — bloqueia operação se inválido
+
+🔄 Actualizações
+
+  • Toolbar 1 do Editor: botão Reordenar e divider movidos para o lado direito
+  • Aba Comparar: botão Comparar com cor do frame CSV-A
+  • Aba Comparar: radiobutton "Tudo" com cor do botão Guardar LOCRES
+  • Painel de referência: sync toggle e direction buttons no Modo Transparente
+  • Definições: label "Style" → "Estilo"; botão "Guardar" → "Aplicar"
+  • Janela Definições: não redimensionável, largura 420px fixa
+
+🐛 Bugfixes
+
+  • Aba Comparar: hotkeys e filtros escondidos atrás da tabela — corrigido
+  • Aba Comparar: ctool duplicado removido após reestruturação
+  • Update checker: regex aceita tags sem prefixo (1.8, 1.7, ...)
+  • settings.exit_btn duplicado em [editor] e [settings] — removido
+
+──────────────────────────────────────────────────
+
+v1.9 — 2026-05-24
+
+✨ New Features
+
+  • Action button containers (itool/ctool/mtool) in Import, Compare and Merge tabs —
+    lateral button panels with Style 2 and Transparent Mode
+  • Gruvbox Dark built-in — app works without a Themes/ folder
+  • All save dialogs now suggest a default filename
+  • 33 themes corrected and added: capitalised names, no underscores
+  • Centralised log system (Error / Warning / Info) with bilingual entries
+  • CSV validation before loading — blocks operation if invalid
+
+🔄 Updates
+
+  • Editor Toolbar 1: Reorder button and divider moved to the far right
+  • Compare tab: Compare button now uses CSV-A frame colour
+  • Compare tab: "All" radio button now matches Save LOCRES button colour
+  • Reference panel: sync toggle and direction buttons in Transparent Mode
+  • Settings: label "Style" / "Estilo"; button "Save" → "Apply"
+  • Settings window: non-resizable, fixed 420px width
+
+🐛 Bugfixes
+
+  • Compare tab: hotkeys and filter bar hidden behind the table — fixed
+  • Compare tab: duplicate ctool removed after restructuring
+  • Update checker: regex now accepts bare tags (1.8, 1.7, ...)
+  • settings.exit_btn duplicated in [editor] and [settings] — removed
