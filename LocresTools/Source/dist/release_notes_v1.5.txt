@@ -1,0 +1,45 @@
+v1.5 — 2026-05-18
+
+✨ Novidades
+
+  • Aba Merge LOCRES — combina dois ficheiros .locres numa só tabela
+  • Painel de referência no Editor (PanedWindow lateral)
+  • Diálogo Procurar com painel de referência integrado
+  • Indicadores de cor por linha (nova / modificada / vazia)
+  • Cores de selecção independentes por tabela
+
+🔄 Actualizações
+
+  • Lang files — suporte completo PT/EN sem strings hardcoded
+  • Botão "Guardar" inactivo nas Definições até haver alterações
+  • Scroll síncrono entre Editor e Referência
+
+🐛 Bugfixes
+
+  • Rich Presence — correcção do toggle
+  • Múltiplas correcções de crash e sincronização
+  • Correcções no layout do painel de referência
+
+──────────────────────────────────────────────────
+
+v1.5 — 2026-05-18
+
+✨ New Features
+
+  • Merge LOCRES tab — combines two .locres files into a single table
+  • Reference panel in the Editor (lateral PanedWindow)
+  • Search dialog with integrated reference panel
+  • Per-row colour indicators (new / modified / empty)
+  • Independent selection colours per table
+
+🔄 Updates
+
+  • Lang files — full PT/EN support with no hardcoded strings
+  • Settings "Save" button inactive until changes are made
+  • Synchronised scroll between Editor and Reference
+
+🐛 Bugfixes
+
+  • Rich Presence — toggle fix
+  • Multiple crash and sync fixes
+  • Reference panel layout corrections
