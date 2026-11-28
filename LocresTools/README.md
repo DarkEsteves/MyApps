@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
 
   <img src="Data/banner.png" alt="LocresTools banner" width="100%">
 
