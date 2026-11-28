@@ -1,0 +1,24 @@
+:root{
+--bg:#0b0e14;
+--bg2:#161b22;
+--bg3:#1c2230;
+--fg:#e6e6ef;
+--fg2:#a1a1aa;
+--accent:#e54d5e;
+--accent-hover:#c93d4e;
+--blue:#6366f1;
+--border:#ffffff1a;
+--danger:#ef4444;
+--danger-hover:#dc2626;
+--warn:#f59e0b;
+--font:"Segoe UI",system-ui,sans-serif;
+--mono:"Cascadia Code","Consolas",monospace;
+--radius:14px;
+--term-bg:#0a0e13;
+--term-time:#484f58;
+--term-shield:#79c0ff;
+--term-detect:#d2a8ff;
+--overlay:rgba(0,0,0,.7);
+--shadow-color:rgba(0,0,0,.5);
+--toggle-knob:#fff;
+}

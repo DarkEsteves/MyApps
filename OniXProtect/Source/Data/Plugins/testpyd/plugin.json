@@ -1,0 +1,18 @@
+{
+  "name": "testpyd",
+  "title": "Test PYD",
+  "version": "0.1.0",
+  "api_version": 1,
+  "trusted": true,
+  "order": 50,
+  "entry": "api",
+  "description": "Plugin de teste — .pyd compilado com Cython",
+  "files": {
+    "api.pyd": "e65b936ef15bd526ac9770585c83844c9e16aa07f664b5a8319bbd8cdb56e2dc",
+    "build\\lib.win-amd64-cpython-314\\api.cp314-win_amd64.pyd": "e65b936ef15bd526ac9770585c83844c9e16aa07f664b5a8319bbd8cdb56e2dc",
+    "setup.py": "2ee499001ad6acf100e3881056d98c2df88ee7712c11e41f2d8ae9ce8a832633",
+    "sign_plugin.py": "458aa1d54c4a22b11c0cf8a1a23d39c1f938979fa951e95537533e8ad7e5b934",
+    "ui.html": "99dba5944d819c39a871858d47ae1581d84640c3ceda967db2c03818fcf96892",
+    "ui.js": "6a6ebeb45e612fd606f5043cfb3db5c61772b7599535340b3e95ca8680a8ce79"
+  }
+}

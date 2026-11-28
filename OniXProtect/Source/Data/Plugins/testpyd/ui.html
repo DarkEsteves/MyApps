@@ -1,0 +1,24 @@
+<div class="card" id="testpyd-card">
+<div class="card-title"><span>&#x1f9ea;</span> <span>TEST PYD</span><button class="module-settings-btn" onclick="openTestpydModal()" title="Testar">&#x2699;&#xfe0f;</button></div>
+<div class="hw-row-icon">
+<svg class="hw-icon" viewBox="0 0 26 26"><rect x="3" y="3" width="20" height="20" rx="3" fill="var(--accent)"/><text x="13" y="17" text-anchor="middle" fill="var(--bg)" font-size="10" font-weight="bold">PY</text></svg>
+<div class="hw-row-text"><span class="hw-key">Backend</span><span class="hw-val" id="testpyd-backend">—</span></div>
+</div>
+<div class="hw-row-icon">
+<svg class="hw-icon" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="var(--blue)"/><text x="13" y="17" text-anchor="middle" fill="var(--bg)" font-size="10">i</text></svg>
+<div class="hw-row-text"><span class="hw-key">Versão</span><span class="hw-val" id="testpyd-version">—</span></div>
+</div>
+</div>
+<!--PLUGIN_MODAL-->
+<div class="modal-overlay" id="testpyd-modal">
+<div class="modal small-modal">
+<button class="modal-close" onclick="closeTestpydModal()">&times;</button>
+<h2 style="font-size:15px;margin-bottom:14px">&#x1f9ea; Test PYD — Plugin Cython Test</h2>
+<div style="display:flex;flex-direction:column;gap:10px">
+<button onclick="testpydPing()" style="padding:8px 12px;background:var(--accent);color:var(--bg);border:none;border-radius:6px;cursor:pointer">Ping</button>
+<button onclick="testpydVersion()" style="padding:8px 12px;background:var(--blue);color:var(--bg);border:none;border-radius:6px;cursor:pointer">Version</button>
+<button onclick="testpydEcho()" style="padding:8px 12px;background:var(--warn);color:var(--bg);border:none;border-radius:6px;cursor:pointer">Echo (POST)</button>
+<pre id="testpyd-result" style="background:var(--bg);padding:12px;border-radius:6px;font-size:12px;max-height:200px;overflow:auto;white-space:pre-wrap">Clica num botão para testar...</pre>
+</div>
+</div>
+</div>

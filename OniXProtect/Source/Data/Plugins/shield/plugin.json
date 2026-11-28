@@ -1,0 +1,22 @@
+{
+  "name": "shield",
+  "title": "ShielD",
+  "description": "Watchdog de ficheiros (Discord/browsers) + Bloqueio Hard ACL",
+  "version": "1.0.0",
+  "api_version": 1,
+  "trusted": true,
+  "order": 10,
+  "entry": "api.py",
+  "routes": [
+    "/api/shield/start",
+    "/api/shield/stop",
+    "/api/lockdown"
+  ],
+  "executable": "shield.exe",
+  "files": {
+    "api.py": "53c4c595350b17c7e72aaed9c37b4e26bf884fe06fba3fe278d06a44d9c36baf",
+    "shield.py": "a8db043d61a8971f6ef4f1aa3b36bbce739d110752a060944c162f2ab41aafdb",
+    "ui.html": "849fd2ebf9ebecad30a13af97182d3281c7474147888be788b69df5b98d1ebc9",
+    "ui.js": "be8065425d886af99e9c0b45b41c871e3677704072fe568389f53864c1c8f7ae"
+  }
+}

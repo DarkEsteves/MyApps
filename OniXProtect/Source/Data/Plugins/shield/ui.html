@@ -1,0 +1,39 @@
+<div class="card">
+<div class="card-title"><span>&#x1f6e1;&#xfe0f;</span> <span data-i18n="card_shield">ShielD</span><button class="module-settings-btn" onclick="openShieldSettings()" title="Definições do módulo">&#x2699;&#xfe0f;</button></div>
+<div class="card-row"><span class="status" id="shield-status"><span class="dot"></span> <span id="shield-label">OFF</span></span></div>
+<div class="btn-group"><button class="btn btn-on" id="btn-shield-on" onclick="shieldOn()" data-i18n="btn_ligar">LIGAR</button><button class="btn btn-off" id="btn-shield-off" onclick="shieldOff()" data-i18n="btn_parar">PARAR</button></div>
+</div>
+<!--PLUGIN_MODAL-->
+<div class="modal-overlay" id="shield-settings-modal">
+<div class="modal small-modal">
+<button class="modal-close" onclick="closeShieldSettings()">&times;</button>
+<h2 style="font-size:15px;margin-bottom:14px">&#x2699;&#xfe0f; <span data-i18n="shield_settings_heading">Definições — ShielD</span></h2>
+<div class="setting-row">
+<div><div class="setting-label" data-i18n="opt_auto_shield_label">Iniciar ShielD no arranque</div><div class="setting-desc" data-i18n="opt_auto_shield_desc">Liga o ShielD automaticamente</div></div>
+<label class="toggle toggle-sm"><input type="checkbox" id="opt-auto-shield" onchange="toggleSetting('auto_shield',this.checked)"><span class="slider"></span></label>
+</div>
+<div class="card" style="border-color:var(--danger);margin-top:12px">
+<div class="card-title" style="color:var(--danger)"><span>&#x1f512;</span> <span data-i18n="card_lockdown">Bloqueio Hard (ACL)</span></div>
+<div class="card-row" style="margin-bottom:6px"><span class="status" id="lockdown-status"><span class="dot"></span> <span id="lockdown-label">OFF</span></span></div>
+<div style="font-size:10px;color:var(--fg2);margin-bottom:8px" data-i18n="lockdown_warning">Bloqueia o acesso aos ficheiros de tokens a TODOS, incluindo o próprio Discord. Usa só como emergência.</div>
+<label class="toggle"><input type="checkbox" id="opt-lockdown" onchange="onLockdownChange(this.checked)"><span class="slider"></span></label>
+</div>
+</div>
+</div>
+
+<!--PLUGIN_TERMINAL-->
+<div class="terminal-wrap" id="shield-terminal-wrap">
+<button class="term-clear-btn" onclick="clearTerminal()" title="Limpar" data-i18n-title="btn_limpar">&#x1f9f9;</button>
+<pre class="logo">   ____  _     _      _ ____  
+  / ___|| |__ (_) ___| |  _ \ 
+  \___ \| '_ \| |/ _ \ | | | |
+   ___) | | | | |  __/ | |_| |
+  |____/|_| |_|_|\___|_|____/ 
+    <span data-i18n="mock_shield_subtitle">ShielD (Projecto OniXProtect)</span>
+    <span data-i18n="cli_onixprotect_subtitle">(modo watchdog — sem Admin)</span>
+
+[*] <span data-i18n="mock_shield_active">ShielD ativo — 3 paths</span>
+[*] <span data-i18n="cli_logs_label">Logs</span>: .\Data\Logs
+------------------------------------------------------------</pre>
+<div class="terminal" id="terminal"></div>
+</div>

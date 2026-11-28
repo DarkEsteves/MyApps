@@ -1,0 +1,19 @@
+{
+  "name": "system",
+  "title": "SISTEMA",
+  "description": "Hardware + graficos de uso em tempo real (CPU/RAM/GPU/VRAM/rede)",
+  "version": "1.0.0",
+  "api_version": 1,
+  "trusted": true,
+  "order": 30,
+  "entry": "api.py",
+  "routes": [
+    "/api/hardware",
+    "/api/stats"
+  ],
+  "files": {
+    "api.py": "511fbb88fe062ce0680d547a382d6041ef0fb3eb4d47cd904bd56e00a2b2044e",
+    "ui.html": "a272eb68fabfd09ce1a5062a89888c066ea0b3c73c60092af26966b9b5d15a45",
+    "ui.js": "2d46f3be07a1a1c9b98e50f5db906a808fd04cf13d02ee3bcb2537e28bb6c656"
+  }
+}

@@ -1,0 +1,18 @@
+
+# Runtime logs
+Data/Logs/*.log
+
+# Builds e binarios (nao versionar: Bin + Build somam ~233 MB)
+Bin/
+Build/work/
+Build/dist/
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Arquivos compactados
+*.zip
+
+# Executaveis (artefactos de build, regeneraveis com build.bat)
+*.exe

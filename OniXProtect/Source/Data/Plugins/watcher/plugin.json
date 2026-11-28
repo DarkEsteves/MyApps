@@ -1,0 +1,21 @@
+{
+  "name": "watcher",
+  "title": "WatCher",
+  "description": "Watchdog de processos com sessao temporizada e relatorios",
+  "version": "1.0.0",
+  "api_version": 1,
+  "trusted": true,
+  "order": 20,
+  "entry": "api.py",
+  "routes": [
+    "/api/watcher/start",
+    "/api/watcher/stop"
+  ],
+  "executable": "watcher.exe",
+  "files": {
+    "api.py": "3f1e91983aa801c91dfa73c49e8ce586346141c0568e543f70b9e1a3424cc305",
+    "ui.html": "22a5bf47117c3ad201e3e0b20688a8fe988945689a5a33523094429dc5a5ef5f",
+    "ui.js": "5908b41fc2670e1613f763642ef90560005c94ad6a84da1339aacf0ee529569c",
+    "watcher.py": "aabefd9dba928f56fec68f150fe3f75f51f51868e33488885356d5c09c61e7db"
+  }
+}

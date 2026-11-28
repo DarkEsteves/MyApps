@@ -1,0 +1,82 @@
+<div class="card">
+<div class="card-title"><span>&#x1f50d;</span> <span data-i18n="card_watcher">WatCher</span><button class="module-settings-btn" onclick="openWatcherSettings()" title="Definições do módulo">&#x2699;&#xfe0f;</button></div>
+<div class="card-row"><span class="status" id="watcher-status"><span class="dot"></span> <span id="watcher-label">OFF</span></span></div>
+<div class="btn-group"><button class="btn btn-on" id="btn-watcher-on" onclick="watcherOn()" data-i18n="btn_iniciar">INICIAR</button><button class="btn btn-off" id="btn-watcher-off" onclick="watcherOff()" data-i18n="btn_parar">PARAR</button></div>
+</div>
+<!--PLUGIN_MODAL-->
+<div class="modal-overlay" id="watcher-settings-modal">
+<div class="modal">
+<button class="modal-close" onclick="closeWatcherSettings()">&times;</button>
+<h2 style="font-size:15px;margin-bottom:14px">&#x2699;&#xfe0f; <span data-i18n="watcher_settings_heading">Definições — WatCher</span></h2>
+<div class="modal-scroll">
+<div class="setting-row">
+<div><div class="setting-label" data-i18n="opt_auto_watcher_label">Iniciar WatCher no arranque</div><div class="setting-desc" data-i18n="opt_auto_watcher_desc">Liga o WatCher automaticamente quando a app arranca.</div></div>
+<label class="toggle"><input type="checkbox" id="opt-auto-watcher" onchange="toggleSetting('auto_watcher',this.checked)"><span class="slider"></span></label>
+</div>
+<div class="setting-row">
+<div><div class="setting-label" data-i18n="opt_continuous_label">Modo contínuo</div><div class="setting-desc" data-i18n="opt_continuous_desc">Desligado (por omissão): o WatCher vigia a sessão toda, mas só avalia e regista no fim — alertas e resposta automática só disparam quando a sessão terminar. Ligado: avalia e regista a cada 30s durante a sessão, reagindo em tempo real.</div></div>
+<label class="toggle"><input type="checkbox" id="opt-continuous" onchange="onContinuousChange(this.checked)"><span class="slider"></span></label>
+</div>
+<div class="setting-row">
+<div><div class="setting-label" data-i18n="opt_autokill_label" style="color:var(--danger)">Terminar processos automaticamente</div><div class="setting-desc" data-i18n="opt_autokill_desc">⚠ Mata o processo se o WatCher confirmar ligação a webhook Discord (sinal mais fiável). Risco de falso positivo.</div></div>
+<label class="toggle"><input type="checkbox" id="opt-autokill" onchange="onAutokillChange(this.checked)"><span class="slider"></span></label>
+</div>
+<div class="setting-row">
+<div><div class="setting-label" data-i18n="card_interval">Duração da Sessão</div><div class="setting-desc" data-i18n="opt_interval_desc">Quanto tempo o WatCher fica ligado antes de parar sozinho (como o botão Parar).</div></div>
+<div class="select-wrap" style="width:140px"><select id="interval" onchange="updateInterval()">
+<option value="30" data-i18n="int_30s">30 segundos</option><option value="60" selected data-i18n="int_1m">1 minuto</option><option value="120" data-i18n="int_2m">2 minutos</option><option value="300" data-i18n="int_5m">5 minutos</option><option value="600" data-i18n="int_10m">10 minutos</option><option value="1800" data-i18n="int_30m">30 minutos</option><option value="3600" data-i18n="int_1h">1 hora</option><option value="7200" data-i18n="int_2h">2 horas</option>
+</select></div>
+</div>
+<div class="setting-row">
+<div><div class="setting-label" data-i18n="opt_report_only_alerts_label">Relatório: só se houver alertas</div><div class="setting-desc" data-i18n="opt_report_only_alerts_desc">Não grava relatório de sessões sem nenhum alerta (evita ficheiros vazios/pouco úteis).</div></div>
+<label class="toggle"><input type="checkbox" id="opt-report-only-alerts" onchange="toggleSetting('report_only_if_alerts',this.checked)"><span class="slider"></span></label>
+</div>
+<div class="setting-row">
+<div><div class="setting-label" data-i18n="opt_save_everything_label" style="color:var(--accent)">Relatório: gravar tudo</div><div class="setting-desc" data-i18n="opt_save_everything_desc">Ignora as opções abaixo — grava sempre o relatório completo (resumo, tabela top, PID/caminho, todos os motivos), mesmo sem alertas.</div></div>
+<label class="toggle"><input type="checkbox" id="opt-save-everything" onchange="onSaveEverythingChange(this.checked)"><span class="slider"></span></label>
+</div>
+<div class="setting-row">
+<div><div class="setting-label" data-i18n="opt_save_report_label">Guardar relatório da sessão</div><div class="setting-desc" data-i18n="opt_save_report_desc">Ao parar o WatCher (pelo tempo definido ou pelo botão Parar), grava um relatório da sessão em Data\Docs (.md) + tabela .png dos processos mais suspeitos em Data\Reports.</div></div>
+<label class="toggle"><input type="checkbox" id="opt-save-report" onchange="onSaveReportChange(this.checked)"><span class="slider"></span></label>
+</div>
+<div class="setting-row">
+<div><div class="setting-label" data-i18n="opt_report_summary_label">Relatório: incluir resumo</div><div class="setting-desc" data-i18n="opt_report_summary_desc">Contagens da sessão (processos observados, alertas, terminados automaticamente, janelas avaliadas).</div></div>
+<label class="toggle"><input type="checkbox" id="opt-report-summary" onchange="toggleSetting('report_include_summary',this.checked)"><span class="slider"></span></label>
+</div>
+<div class="setting-row">
+<div><div class="setting-label" data-i18n="opt_report_top_label">Relatório: incluir tabela top</div><div class="setting-desc" data-i18n="opt_report_top_desc">Tabela dos processos mais suspeitos (.md e .png). Sem isto, o relatório fica só com o resumo.</div></div>
+<label class="toggle"><input type="checkbox" id="opt-report-top" onchange="toggleSetting('report_include_top',this.checked)"><span class="slider"></span></label>
+</div>
+<div class="setting-row">
+<div><div class="setting-label" data-i18n="opt_report_details_label">Relatório: incluir PID e caminho</div><div class="setting-desc" data-i18n="opt_report_details_desc">Acrescenta o PID e o caminho do executável à tabela top (útil para identificar exatamente o processo).</div></div>
+<label class="toggle"><input type="checkbox" id="opt-report-details" onchange="toggleSetting('report_include_details',this.checked)"><span class="slider"></span></label>
+</div>
+<div class="setting-row">
+<div><div class="setting-label" data-i18n="opt_report_all_reasons_label">Relatório: todos os motivos</div><div class="setting-desc" data-i18n="opt_report_all_reasons_desc">Mostra todos os motivos distintos observados na sessão, em vez de só o último.</div></div>
+<label class="toggle"><input type="checkbox" id="opt-report-all-reasons" onchange="toggleSetting('report_all_reasons',this.checked)"><span class="slider"></span></label>
+</div>
+<div class="setting-row">
+<div><div class="setting-label" data-i18n="opt_tray_ignore_watcher_label">Ignorar no ícone da bandeja</div><div class="setting-desc" data-i18n="opt_tray_ignore_watcher_desc">O estado do WatCher deixa de contar para a cor do ícone — fica só a refletir o ShielD (verde ligado, vermelho desligado).</div></div>
+<label class="toggle"><input type="checkbox" id="opt-tray-ignore-watcher" onchange="toggleSetting('tray_ignore_watcher',this.checked)"><span class="slider"></span></label>
+</div>
+</div>
+</div>
+</div>
+
+<!--PLUGIN_TERMINAL-->
+<div class="terminal-wrap" id="watcher-terminal-wrap" style="display:none">
+<button class="term-clear-btn" onclick="clearWatcherTerminal()" title="Limpar" data-i18n-title="btn_limpar">&#x1f9f9;</button>
+<pre class="logo">__        __    _    ____ _               
+\ \      / /_ _| |_ / ___| |__   ___ _ __ 
+ \ \ /\ / / _` | __| |   | '_ \ / _ \ '__|
+  \ V  V / (_| | |_| |___| | | |  __/ |   
+   \_/\_/ \__,_|\__|\____|_| |_|\___|_|   
+    <span data-i18n="mock_watcher_subtitle">Process WatCher (Projecto OniXProtect)</span>
+
+[*] <span data-i18n="cli_watcher_started">WatCher iniciado — modo watchdog</span>
+[*] <span data-i18n="mock_watcher_window">Duracao da sessao: 60.0s</span>
+[*] <span data-i18n="cli_watcher_resolution">Resolucao de observacao: 1.5s (fixo)</span>
+[*] <span data-i18n="cli_logs_label">Logs</span>: .\Data\Logs
+------------------------------------------------------------</pre>
+<div class="terminal" id="watcher-terminal"></div>
+</div>
