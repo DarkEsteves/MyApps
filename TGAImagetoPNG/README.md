@@ -13,7 +13,39 @@
 
 </div>
 
+<div align="center">
+
 ![TGAImagetoPNG interface](screenshot.png)
+
+</div>
+
+## 🧠 O que é e para que serve
+
+**Português**
+
+O TGAImagetoPNG converte **ficheiros `.tga` em `.png` em massa**, numa interface desktop. O formato TGA é comum em texturas de jogos (o Icarus, por exemplo) mas não abre em muitos editores e sites; o PNG é universal. A app percorre uma pasta de origem, converte todas as imagens e aplica as opções escolhidas.
+
+Serve para:
+- Converter centenas de texturas TGA de um mod de uma só vez;
+- Manter a estrutura de subpastas, achatar tudo numa pasta, ou renomear/sobrescrever conflitos;
+- Escolher o tamanho final (original, 512, 256, 128, 64, 32 ou 16 px);
+- Remover o fundo das imagens (flood fill + convex hull) quando é necessário extrair um objeto;
+- Acompanhar progresso e log em tempo real, em PT/EN, com vários estilos Qt.
+
+As definições ficam em `TGAImagetoPNG.ini` e a app é portátil: basta a pasta `dist/TGAImagetoPNG/` com o exe e a pasta `Data`.
+
+**English**
+
+TGAImagetoPNG batch-converts **`.tga` files to `.png`** in a desktop interface. TGA is common for game textures (Icarus, for instance) but won't open in many editors and sites; PNG is universal. The app walks a source folder, converts every image and applies your options.
+
+Use it to:
+- Convert hundreds of mod textures in one go;
+- Preserve subfolders, flatten everything into one folder, or rename/overwrite conflicts;
+- Pick the output size (original, 512, 256, 128, 64, 32 or 16 px);
+- Remove image backgrounds (flood fill + convex hull) when extracting an object;
+- Follow progress and live log, in PT/EN, with multiple Qt styles.
+
+Settings persist in `TGAImagetoPNG.ini` and the app is portable: just the `dist/TGAImagetoPNG/` folder with the exe and `Data`.
 
 ---
 
