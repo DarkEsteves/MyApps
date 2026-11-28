@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # MediaForge
 
@@ -12,6 +12,8 @@
 **[Release](#-release) · [Source](#-source) · [Funcionalidades](#-funcionalidades) · [Build](#-build)**
 
 </div>
+
+![MediaForge interface](screenshot.png)
 
 ---
 
