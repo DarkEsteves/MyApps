@@ -1,0 +1,185 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>700</width><height>720</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>TGAImagetoPNG</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="vlay">
+    <property name="spacing"><number>8</number></property>
+    <property name="contentsMargins">
+     <number>12</number><number>12</number><number>12</number><number>12</number>
+    </property>
+
+    <!-- Barra superior: Estilo + Língua -->
+    <item>
+     <layout class="QHBoxLayout" name="top_bar">
+      <item>
+       <widget class="QComboBox" name="cmb_style"/>
+      </item>
+      <item>
+       <spacer>
+        <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="rb_lang_pt">
+        <property name="text"><string>PT</string></property>
+        <property name="checked"><bool>true</bool></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="rb_lang_en">
+        <property name="text"><string>EN</string></property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+
+    <!-- Pasta origem -->
+    <item>
+     <widget class="QLabel" name="lbl_src">
+      <property name="text"><string>Pasta de origem:</string></property>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="src_row">
+      <item><widget class="QLineEdit" name="txt_src"/></item>
+      <item>
+       <widget class="QPushButton" name="btn_src">
+        <property name="text"><string>…</string></property>
+        <property name="maximumWidth"><number>32</number></property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+
+    <!-- Pasta destino -->
+    <item>
+     <widget class="QLabel" name="lbl_dst">
+      <property name="text"><string>Pasta de destino (vazio = mesma pasta dos .tga):</string></property>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="dst_row">
+      <item><widget class="QLineEdit" name="txt_dst"/></item>
+      <item>
+       <widget class="QPushButton" name="btn_dst">
+        <property name="text"><string>…</string></property>
+        <property name="maximumWidth"><number>32</number></property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+
+    <!-- Estrutura -->
+    <item>
+     <widget class="QGroupBox" name="grp_struct">
+      <property name="title"><string>Estrutura de destino:</string></property>
+      <layout class="QVBoxLayout" name="struct_lay">
+       <item>
+        <widget class="QRadioButton" name="rb_preserve">
+         <property name="text"><string>Preservar subpastas</string></property>
+         <property name="checked"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QRadioButton" name="rb_flat">
+         <property name="text"><string>Tudo numa pasta só</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lbl_conflict">
+         <property name="text"><string>Se já existir ficheiro igual:</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QRadioButton" name="rb_rename">
+         <property name="text"><string>Renomear  (ex: ficheiro_2.png)</string></property>
+         <property name="checked"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QRadioButton" name="rb_replace">
+         <property name="text"><string>Substituir</string></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- Tamanho -->
+    <item>
+     <widget class="QGroupBox" name="grp_size">
+      <property name="title"><string>Tamanho de saída:</string></property>
+      <layout class="QVBoxLayout" name="size_lay">
+       <item>
+        <layout class="QHBoxLayout" name="size_row1">
+         <item><widget class="QRadioButton" name="rb_original"><property name="text"><string>Original</string></property><property name="checked"><bool>true</bool></property></widget></item>
+         <item><widget class="QRadioButton" name="rb_512"><property name="text"><string>512 × 512</string></property></widget></item>
+         <item><widget class="QRadioButton" name="rb_256"><property name="text"><string>256 × 256</string></property></widget></item>
+         <item><widget class="QRadioButton" name="rb_128"><property name="text"><string>128 × 128</string></property></widget></item>
+         <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="size_row2">
+         <item><widget class="QRadioButton" name="rb_64"><property name="text"><string>64 × 64</string></property></widget></item>
+         <item><widget class="QRadioButton" name="rb_32"><property name="text"><string>32 × 32</string></property></widget></item>
+         <item><widget class="QRadioButton" name="rb_16"><property name="text"><string>16 × 16</string></property></widget></item>
+         <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- Checkbutton -->
+    <item>
+     <widget class="QCheckBox" name="chk_bg">
+      <property name="text"><string>Remover fundo (flood fill + convex hull)</string></property>
+      <property name="checked"><bool>true</bool></property>
+     </widget>
+    </item>
+
+    <!-- Botão converter -->
+    <item>
+     <widget class="QPushButton" name="btn_run">
+      <property name="text"><string>▶  Converter</string></property>
+      <property name="minimumHeight"><number>36</number></property>
+     </widget>
+    </item>
+
+    <!-- Log -->
+    <item>
+     <widget class="QLabel" name="lbl_log">
+      <property name="text"><string>Log:</string></property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTextEdit" name="log">
+      <property name="readOnly"><bool>true</bool></property>
+      <property name="minimumHeight"><number>180</number></property>
+     </widget>
+    </item>
+
+    <!-- Progresso -->
+    <item>
+     <widget class="QLabel" name="lbl_progress">
+      <property name="text"><string></string></property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QProgressBar" name="progress">
+      <property name="value"><number>0</number></property>
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+ </widget>
+</ui>
