@@ -1,0 +1,1856 @@
+══════════════════════════════════════════════════════════════════════════════
+ v1.4 · 2026-05-16
+══════════════════════════════════════════════════════════════════════════════
+
+LocresTools — Sessão de trabalho · 16/05/2026
+============================================================
+
+
+1. Exportar locres → CSV (aba Importar)
+--------------------------------------------------
+  • Adicionada função locres_to_csv() que lê um .locres e exporta CSV com colunas key / source / target
+  • ~~Card "4. CSV de saída"~~ → removido posteriormente (ver ponto 9)
+  • Lang keys: export_csv_btn, export_csv_done
+
+
+2. Aba Comparar — remodelação das colunas
+--------------------------------------------------
+  • Removida coluna "Situação" (estado indicado por cor da linha)
+  • Colunas renomeadas: Texto A / Texto B → Source / Target
+  • Export gera CSV limpo key, source, target sem coluna de estado
+  • Lang keys: col_text_a / col_text_b → col_source / col_target
+
+
+3. Lógica de posicionamento no Compare
+--------------------------------------------------
+  • Só em A / Só em B → texto vai para source; target só preenchido se existir
+  • Diferente → source = texto de A, target = texto de B
+  • Bug fix: _c_browse estava absorvido no corpo de _c_import_to_editor
+
+
+4. Remoção do painel "Detalhes" do Compare
+--------------------------------------------------
+  • Eliminado painel inferior com label, "Copiar key" e caixas de pré-visualização
+  • Filtros movidos para barra inferior; 🔍 Comparar e 💾 Exportar à direita
+  • Caixa de pesquisa removida da aba Comparar
+
+
+5. Novo estilo de botões (mkbtn_c, mkradio_c, _tint)
+--------------------------------------------------
+  • mkbtn_c — botão totalmente preenchido, fundo tintado + texto colorido
+  • mkradio_c — radio que muda de cor quando seleccionado
+  • _tint(hex) — calcula automaticamente o fundo escurecido para qualquer tema
+  • Substituíram mkbtn2 / mkradio2 em toda a app
+
+
+6. Botão "Importar no Editor"
+--------------------------------------------------
+  • Removido do Compare; adicionado ao Editor CSV (card 2) com ícone 📥
+  • Comportamento: requer CSV carregado → browse → merge (actualiza existentes, adiciona novos)
+  • Força filtro "Todas" e scroll até à última entrada adicionada
+
+
+7. Layout da aba Editor CSV — 3 cards de ficheiro
+--------------------------------------------------
+  • Card 1 (roxo): CSV carregado — 📂 Abrir CSV
+  • Card 2 (azul): CSV de comparação — 📥 Importar no Editor
+  • Card 3 (verde): CSV de referência (opcional) — browse + ✕
+  • _ed_path_var actualizado automaticamente ao carregar CSV
+
+
+8. Versão 1.3
+--------------------------------------------------
+  • VERSION = "v1.3" no Python e em ambos os lang files
+  • Título da janela sem versão: LocresTools apenas (versão visível só na barra interna)
+
+
+9. Aba Importar — simplificação do Exportar CSV
+--------------------------------------------------
+  • Removido card "4. CSV de saída" e lógica de path manual
+  • Botão 📊 Exportar CSV abre directamente asksaveasfilename
+
+
+10. Editor CSV — inline editing na tabela
+--------------------------------------------------
+  • Duplo-clique em source ou target → tk.Entry directamente sobre a célula
+  • Enter confirma · Esc cancela · Tab avança coluna (tgt → próxima linha src)
+  • Coluna Key: duplo-clique copia para clipboard (sem edição)
+  • Ctrl+C — copia key · Ctrl+T — source → target · Ctrl+Z — repõe entrada
+
+
+11. Toolbar e painel inferior do Editor CSV
+--------------------------------------------------
+  • Adicionado ↩ Repor entrada (laranja); ↩ Desfazer tudo mantido (vermelho)
+  • Removidos do painel inferior: "Repor entrada", hints, radio "Editar coluna", caixas source/target, "Copiar key"
+  • Painel inferior: Key (label + entry readonly) apenas
+  • _ed_apply / _ed_cancel → confirmam/cancelam inline editor
+
+
+12. Painel de hotkeys (Editor CSV)
+--------------------------------------------------
+  • Full width na base da janela, abaixo do PanedWindow
+  • 3 colunas com badges coloridos por tema
+
+| Tecla | Acção |
+|-------|-------|
+| ↑ ↓ | Navegar linhas |
+| 2× Click | Editar source / target |
+| Enter | Confirmar edição |
+| Esc | Cancelar edição |
+| Tab | Próxima coluna |
+| Ctrl+Z | Repor entrada |
+| Ctrl+C | Copiar key |
+| Ctrl+T | Source → Target |
+| Ctrl+V | Colar |
+
+
+13. Painel de referência (PanedWindow)
+--------------------------------------------------
+  • PanedWindow horizontal é o contentor raiz do editor
+  • Right pane criado/destruído dinamicamente ao carregar/limpar CSV de referência
+  • Sash a 50% via _center_sash() (80ms após render)
+  • Treeview read-only; duplo-clique → Entry readonly (só seleccionar/copiar)
+  • Menu direito: copiar key / source / target
+  • Scroll sincronizado por key (toggle checkbutton)
+  • Altura variável por row: hack PhotoImage transparente (1×28N px) — tags lines_1…lines_10
+  • Barra de pesquisa: botão 🔍 Procurar abre diálogo não-modal independente
+
+
+14. Bug fix — painel inferior desaparecia ao abrir referência
+--------------------------------------------------
+  • ep packed com side="bottom" antes de tf.pack() → reserva espaço primeiro
+
+
+15. Geometria guardada entre sessões
+--------------------------------------------------
+  • load_settings() lê geometry do Settings.ini
+  • _on_close() guarda self.geometry() (tamanho + posição)
+  • Restaurada em App.__init__ após _rebuild()
+
+
+16. Editor CSV — multi-selecção e novos botões
+--------------------------------------------------
+  • selectmode="extended" — Shift+Click para range, Ctrl+Click individual
+  • Key label mostra (N seleccionadas) com múltipla selecção
+  • 📗 Exportar Seleccionadas — exporta só as rows seleccionadas
+  • Botão 🔍 Procurar abre diálogo não-modal com:
+  - Match case · Match whole word · Match entire cell
+  - Procurar seguinte · Procurar todos · Limpar · Fechar
+  - transient + topmost — janela principal continua interactiva
+  - Dois diálogos de procura (editor + referência) podem estar abertos em simultâneo
+  • Botões de procura desactivados (retornam imediatamente) se CSV não estiver carregado
+
+
+17. Ajustes de temas visuais
+--------------------------------------------------
+  • Cyberpunk: bg → #282828
+  • Synthwave: fundos (bg*, bg_row) → cores Gruvbox; cores neon mantidas; nome sem "Vibrant"
+  • Tropical: bg_row → #1d2021; nome sem "Vibrant"
+
+
+18. Carregamento automático de temas
+--------------------------------------------------
+  • Removido dicionário THEMES fixo do código
+  • Função load_themes() lê automaticamente todos os .ini da pasta Themes/
+  • Nome do tema lido de [meta] name
+  • Para adicionar tema: criar .ini em Themes/; para remover: apagar o ficheiro
+
+
+19. Aba Merge Locres
+--------------------------------------------------
+  • Nova tab 🔀 Merge Locres com:
+  - Card A (roxo): Locres base (a editar) — 📄 Abrir Locres
+  - Card B (azul): Locres com novas keys — 📄 Abrir Locres
+  - 🔍 Analisar — compara os dois locres e popula treeview
+  - 💾 Guardar Locres — abre save dialog (só funciona se analisado)
+  • Treeview read-only: Key | Source | Target
+  - Novas entradas (só em B) → linha inteira destacada a azul
+  - Ordem segue locres B; entradas só em A ficam no fim
+  • Save: entries com target não vazio usam target; entradas novas de B são adicionadas
+  • Lang keys: secção [merge] em PT e EN
+
+
+20. Janela de Definições — redesign com painéis
+--------------------------------------------------
+  • 3 painéis organizados: Aparência · Funcionalidades · Actualizações
+  • Botões Guardar/Cancelar fixos no fundo da janela
+  • Discord Rich Presence toggle — checkbutton; aplica imediatamente ao guardar
+  - disable() marca _active = False primeiro (bloqueia updates imediatamente)
+  - Fecha ligação → Discord limpa o status automaticamente
+  - enable() recria instância do zero
+  • Métodos RichPresence.enable() e RichPresence.disable() adicionados
+  • Guardado em Settings.ini como discord_rpc = true/false
+
+
+21. Auto-update via GitHub Releases
+--------------------------------------------------
+  • Botão 🔄 Verificar actualizações chama a GitHub API: DarkEsteves/LocresTools
+  • Tag format: LocresTools-vX.X
+  • Quando update encontrado: o próprio botão morfa para ⬇ Descarregar e instalar
+  • Download em background thread com barra de progresso (ttk.Progressbar)
+  • Extrai ZIP; detecta subfolder automático
+  • Batch script: aguarda 4s → copia ficheiros → relança o exe → limpa temporários
+  • _active = False antes de sair para bloquear updates pendentes
+
+
+22. Build scripts
+--------------------------------------------------
+  • build.bat: formato idêntico ao original do utilizador + copia Themes/, Lang/, Settings.ini para dist/ após compilação
+  • build.spec: entry point Data\locres_csv_importer.py; datas inclui Data\banner.png e Data\LocresToolsIcon.ico; hiddenimports: pylocres, pypresence, PIL
+
+
+23. Radiobutton — inserir na posição da referência
+--------------------------------------------------
+  • Checkbutton abaixo do card 2 no Editor: "Inserir nas posições do CSV de referência"
+  • Desactivado por defeito; activa quando CSV de referência é carregado
+  • Toggle live — trace_add("write", ...) chama _ed_reorder_by_ref():
+  - ON → reordena _ed_rows pela ordem do CSV de referência (desconhecidos no fim)
+  - OFF → volta à ordem original do CSV carregado (novas entradas no fim)
+  • _ed_orig_key_order guardado quando CSV é carregado pela primeira vez
+
+
+24. Bug fixes
+--------------------------------------------------
+  • _c_import_to_editor desapareceu — corpo foi absorvido em _ed_reorder_by_ref numa substituição Python; recriado correctamente como método separado
+  • Settings botões duplicados — segundo par de Guardar/Cancelar removido
+  • Painel update não aparecia — janela 290px → 360px; botão colocado após _check_update estar definida
+  • Botão download ficava escondido — pré-criado com grid_remove(); morfagem do botão Verificar elimina necessidade de novo widget
+
+
+25. Janela de Definições — não bloqueia a janela principal
+--------------------------------------------------
+  • Removido grab_set() da janela de definições
+  • Adicionado transient(self) + attributes("-topmost", True)
+
+26. Barra de botões no Editor CSV
+--------------------------------------------------
+  • Nova barra de botões adicionada entre o label "Key" e o painel de hotkeys
+  • Botões:
+    - ↕ Reordenar por referência (amarelo) — esquerda
+    - 📋 Exportar modificadas (verde) — direita
+    - 📗 Exportar seleccionadas (cian) — direita
+  • Correção: ep.pack() agora ocorre ANTES de hk_ed.pack() (painel de hotkeys fica abaixo)
+
+27. Correção de crash no selecionar
+--------------------------------------------------
+  • Método _ref_sync_to_key() atualizado com verificações de segurança:
+    - Verifica se _ref_sync existe antes de chamar .get()
+    - Verifica se _ref_tree existe e está visível
+    - Verifica se _ref_col_key e _ref_all_iids existem
+
+28. Correção de crash no sincronizar scroll por key
+--------------------------------------------------
+  • Método _ref_sync_to_editor() atualizado com verificações de segurança:
+    - Verifica se _ref_sync existe antes de chamar .get()
+    - Verifica se _ref_tree existe e está visível (winfo_exists())
+    - Verifica se _ed_all_iids existe
+    - Verifica se etree existe e está visível
+  • Método _ref_sync_to_key() atualizado com try/except
+  • Método _ed_on_select() atualizado com try/except
+  • Método _ed_ctx() atualizado com try/except
+  • Método _ref_ctx() atualizado com try/except
+  • Corrigido selection_set(iid) para selection_set((iid,)) (tuple)
+  • Método _ed_on_select() atualizado com try/except
+  • Método _ed_ctx() atualizado com try/except
+  • A janela de definições fica sempre à frente da principal, mas a janela principal continua totalmente interactiva
+
+
+26. Editor CSV — remoção do botão Guardar da toolbar
+--------------------------------------------------
+  • Removido save_btn (Guardar) da toolbar do editor
+  • Mantidos todos os restantes botões: Guardar como, Repor entrada, Desfazer tudo, Exportar modificadas, Exportar seleccionadas
+  • Ctrl+S continua funcional (chama _ed_save → _ed_save_as se sem path)
+
+
+27. Aba Comparar — edição inline + menu contextual
+--------------------------------------------------
+  • Duplo-clique em Key → Entry readonly (seleccionar e copiar, não editar)
+  • Duplo-clique em Source ou Target → Entry editável; Enter/FocusOut confirma; Tab avança; Esc cancela
+  • Edições actualizam _cmp_data e o treeview
+  • <<TreeviewSelect>> fecha qualquer inline entry aberto
+  • Menu contextual (clique direito) com: Copy Key / Copy Source / Copy Target / — / Clear Source / Clear Target
+  • Ctrl+C — copia a key da linha seleccionada
+  • Ctrl+T — copia source → target
+  • Barra de hotkeys no fundo da aba Comparar (igual à do Editor): 2× Click, Enter, Esc, Tab, Ctrl+C, Ctrl+T
+
+
+28. Temas — carregamento dinâmico da pasta Themes/
+--------------------------------------------------
+  • load_themes() lê automaticamente todos os .ini da pasta Themes/
+  • Sem prefixo theme_ — o nome do ficheiro deve coincidir com [meta] name
+  • Exemplo: Catppuccin.ini com [meta] name = Catppuccin
+  • Para adicionar um tema: criar o .ini em Themes/ com a secção [colors] e [meta] name
+  • Para remover um tema: apagar o ficheiro .ini
+  • Zero alterações no .py necessárias
+
+
+29. Editor CSV — botão ✕ no card 2 (CSV de comparação)
+--------------------------------------------------
+  • Adicionado botão ✕ (vermelho) ao lado do botão "Importar no Editor" no card 2
+  • Ao clicar: limpa o path do CSV de comparação E remove da tabela todas as entradas que foram adicionadas por esse CSV
+  • Entradas que já existiam antes do import ficam intactas
+  • As keys adicionadas são rastreadas em _ed_cmp_added_keys (preenchido em _c_import_to_editor)
+  • Método _ed_clear_cmp() implementado
+
+
+30. Editor CSV + Referência — indicadores de cor por linha
+--------------------------------------------------
+  • Quando o painel de referência é aberto (_ref_load): _ref_is_open = True
+  - Rows do editor ficam com fundo verde escuro (#0d1a0d) — tag ind_green
+  - Rows modificadas ficam com fundo laranja escuro (#1a0d00) — tag ind_orange
+  • Quando o painel de referência é fechado (_clear_ref): _ref_is_open = False
+  - Rows do editor voltam às cores normais (modified/empty/normal)
+  • Rows do painel de referência têm sempre fundo vermelho escuro (#1a0505) — tag ind_red
+  • _ed_tags() verifica _ref_is_open para decidir o esquema de cores
+  • _ed_retag_all() reaplica tags a todas as rows após abrir/fechar referência
+
+
+31. Temas — correcção do carregamento dinâmico
+--------------------------------------------------
+  • Removido dicionário THEMES hardcoded que impedia a leitura da pasta
+  • Adicionada função load_themes() antes de THEMES = load_themes()
+  • load_theme(tid) corrigido: usa f"{tid}.ini" sem prefixo theme_
+  • _open_settings faz global THEMES; THEMES = load_themes() em cada abertura para detectar novos/removidos temas em tempo real
+
+
+32. Posição da barra de hotkeys
+--------------------------------------------------
+  • Editor CSV: barra de hotkeys movida de parent (tab frame) para dentro de _ed_left_pane, entre o edit panel (ep) e a treeview (tf). Ordem de pack: ep (bottom) → hk (bottom, acima de ep) → tf (expand, preenche restante)
+  • Comparar: barra de botões (bot) passa a ser packed com side="bottom" ANTES da barra de hotkeys. Ordem: bot (absolute bottom) → hk (above bot) → tf (expand). Hotkeys ficam imediatamente abaixo da tabela em ambas as abas
+
+
+33. Cores de selecção por tabela
+--------------------------------------------------
+  • Adicionado estilo REF.Treeview (painel de referência) com selecção a vermelho (#3a1a1a bg, C["red"] fg)
+  • ED.Treeview (editor) e LT.Treeview (compare, merge) com selecção a verde (#1a3a1a bg, C["green"] fg)
+  • Painel de referência mudado de ED.Treeview para REF.Treeview
+  • Rows do painel de referência voltam a cores normais (sem fundo vermelho constante); só ficam vermelhas quando seleccionadas
+  • Removidas: toda a lógica _ref_is_open, tags ind_green/ind_orange/ind_red, método _ed_retag_all e recoloração em massa das rows
+  • Modificadas (laranja) mantidas com tag modified no editor e compare
+
+
+34. Sincronização bidirecional Editor ↔ Referência
+--------------------------------------------------
+  • _ed_on_select passa a chamar _ref_sync_to_key(key) directamente
+  • Seleccionar uma row na tabela da esquerda (editor) → a tabela da direita (referência) salta para a key correspondente e selecciona-a automaticamente
+  • Se a key não existir na tabela da direita → não faz nada, sem aviso (comportamento silencioso)
+  • Comportamento original (RIGHT→LEFT) mantido: seleccionar na referência sincroniza com editor
+
+
+35. Aba Comparar — reestruturação do layout
+--------------------------------------------------
+  • Tabela (tf) sem padx → alarga ao mesmo tamanho que o painel de hotkeys abaixo
+  • Barra de filtros (radiobuttons Só em A/B/Diferente/Tudo) separada da barra de acção e movida para cima, entre a tabela e o painel de hotkeys — mesma altura visual que o painel de hotkeys
+  • Botões Comparar + Exportar separados em btn_bar própria, no fundo absoluto, com ipady=3 para ficarem mais visíveis
+  • Ordem final (de baixo para cima): btn_bar → hk (hotkeys) → filter_bar (filtros) → tf (tabela)
+
+
+36. Aba Editor — key label panel acima dos hotkeys
+--------------------------------------------------
+  • ep (painel com label de Key) deslocado para acima do painel de hotkeys
+  • Novo pack order dentro de _ed_left_pane: hk_ed (hotkeys, absolute bottom) → ep (acima dos hotkeys) → tf (tabela, preenche restante)
+  • Ordem final (de baixo para cima): hk_ed → ep → tf
+
+
+37. Aba Comparar — barra de filtros estilo botões
+--------------------------------------------------
+  • filter_bar mudada de bg=C["bg3"] (estilo hotkeys) para bg=C["bg2"] com separador bg3 no topo — aspecto idêntico à barra de botões (btn_bar)
+  • Radiobuttons com px=6 (mais pequenos) e pady=5 no container
+  • Ordem final: btn_bar (fundo) → hk (hotkeys) → filter_bar (filtros estilo btn) → tf
+
+
+38. Editor — sincronização bidirecional Referência → Editor
+--------------------------------------------------
+  • Adicionado binding <<TreeviewSelect>> na _ref_tree → chama _ref_sync_to_editor()
+  • _ref_sync_to_editor(): procura a key seleccionada na tabela da direita na tabela da esquerda → etree.see(iid) + etree.selection_set(iid)
+  • Se a key não existir no editor → silencioso (sem aviso)
+  • Toggle "Sincronizar scroll por key" respeita ambas as direcções
+
+
+39. Editor — botão "Reordenar por referência"
+--------------------------------------------------
+  • Adicionado ↕ Reordenar por referência na barra de pesquisa (sb), lado direito (antes do label de status)
+  • Chama _ed_reorder_by_ref_btn() — reordena _ed_rows pela ordem do CSV de referência
+  • Itens que existem na referência: reordenados pela posição da referência
+  • Itens que NÃO existem na referência: adicionados no final para review
+  • Requer CSV carregado + CSV de referência; mostra contagens no final
+  • Lang keys: editor.reorder_ref_btn, editor.reorder_done, editor.err_no_ref
+
+
+40. Diálogo Procurar — referência igualado ao editor
+--------------------------------------------------
+  • Geometria do diálogo de procura da referência: 400x175 → 400x210
+  • Botões com os mesmos tamanhos do diálogo do editor: px=12/12/10/16, ipady=4
+
+
+41. Sincronização Editor ↔ Referência — controlo de direcção
+--------------------------------------------------
+  • Adicionados radiobuttons "Sincronizar: Editor → / ← Referência" na barra de pesquisa do painel de referência (ao lado do botão Procurar)
+  • Nova variável _sync_master (StringVar, default "editor") — define qual tabela conduz a sincronização
+  • _ed_on_select só sincroniza para a referência se _sync_master == "editor"
+  • _ref_sync_to_editor só sincroniza para o editor se _sync_master == "ref"
+  • Binding <<TreeviewSelect>> da _ref_tree reactivado (estava comentado)
+  • Causa do bug "esquerda→direita não funcionava": o evento virtual <<TreeviewSelect>> é disparado de forma assíncrona (diferida), por isso os flags _sync_lr/_sync_rl com try/finally já estavam repostos quando o handler diferido corria — o guarda de recursão não cobria eventos assíncronos, gerando ping-pong de selecção entre as tabelas
+  • Solução: com o radiobutton de direcção só uma direcção fica activa de cada vez → o ciclo de realimentação deixa de ser possível
+  • Nota: labels dos radiobuttons hardcoded em PT (lang files não disponíveis na altura da edição)
+
+42. Correção — desligar Discord Rich Presence não funcionava
+--------------------------------------------------
+  • Bug: RichPresence.disable() tinha "if not self._active: return" no início
+  • update() põe _active = False em qualquer erro transitório de comunicação; nessa situação a ligação _rpc continuava viva mas disable() saía logo sem chamar clear()/close()
+  • Resultado: o status ficava preso no Discord mesmo com a opção desligada
+  • Correcção: disable() põe _active = False e a seguir limpa/fecha _rpc sempre que _rpc não for None (deixou de depender de _active)
+
+43. Barra de progresso do update — estilo temático
+--------------------------------------------------
+  • Criado estilo ttk "Themed.Horizontal.TProgressbar" em _apply_ttk_style
+  • Cores do tema: troughcolor = bg3, background/light/dark = green, borderwidth = 0
+  • thickness = 18 — barra mais espessa e visível (antes usava o estilo default fino)
+  • Progressbar do painel Actualizações passa a usar style="Themed.Horizontal.TProgressbar"
+  • Removido length=260 fixo; mantém sticky="ew" para acompanhar a largura do painel
+
+44. Aba Editor — cards encostados à margem esquerda
+--------------------------------------------------
+  • Frame "top" (contentor dos 3 cards de ficheiro) tinha padx=10 → criava recuo nos dois lados
+  • Toolbar e barra de pesquisa não tinham padx (já encostavam às margens) → assimetria visível
+  • padx alterado de 10 para 0; pady ajustado de (10,0) para (6,0)
+  • Os cards (CSV carregado / comparação / referência) ficam agora alinhados com a toolbar, a pesquisa e a tabela
+
+
+45. Correcção definitiva — sincronização Editor → Referência não funcionava
+--------------------------------------------------
+  • Diagnóstico real do bug (substitui a explicação do ponto 41):
+  - _ed_on_select() punha self._sync_rl = True logo no início (guarda de recursão)
+  - a seguir chamava _ref_sync_to_key(), cujo PRIMEIRO statement era "if self._sync_rl: return"
+  - como _sync_rl já estava True, _ref_sync_to_key() saía sempre sem fazer nada
+  - resultado: a direcção Editor→Referência estava morta; só Referência→Editor funcionava
+  - a causa não eram eventos assíncronos — era o mesmo flag a ser usado como guarda em dois sítios
+  • Sincronização reescrita de raiz:
+  - novo método único _sync_select(target, iids, key, master) — selecciona/scrolla a linha com a key
+  - flag única _syncing substitui o par _sync_lr / _sync_rl confuso
+  - verificação idempotente: se a linha-alvo já está seleccionada, não faz nada (corta qualquer ciclo)
+  - _ref_sync_to_key() e _ref_sync_to_editor() passam a ser invólucros finos sobre _sync_select()
+  - _ed_on_select() deixou de manipular flags de sincronização
+
+46. Painel de Referência — radiobuttons de direcção da sincronização
+--------------------------------------------------
+  • Adicionados na barra de pesquisa do painel de referência (ao lado do botão Procurar):
+  - "Sincronizar:" + radio "Editor →" + radio "← Referência"
+  • Variável _sync_master (StringVar, default "editor") controla qual tabela conduz
+  • _sync_select() só sincroniza se o master coincidir com a tabela que desencadeou a selecção
+  • Com apenas uma direcção activa de cada vez, o ciclo de realimentação é impossível
+  • Binding <<TreeviewSelect>> da _ref_tree reactivado
+  • Nota: labels dos radiobuttons hardcoded em PT (lang files não disponíveis na edição)
+
+47. Cards de todas as abas encostados às margens da janela
+--------------------------------------------------
+  • Aba Importar: frame "wrap" — padx 14 → 0
+  • Aba Merge Locres: frame "wrap" — padx 14 → 0
+  • Aba Comparar: frame "top" — padx 10 → 0
+  • Aba Editor já tinha sido ajustada (ponto 44)
+  • Todos os cards de ficheiro ficam agora alinhados com as tabelas, à largura total da janela
+
+48. Tabelas dentro de frames titulados (Editor e Comparar)
+--------------------------------------------------
+  • Aba Editor: a treeview passa a estar dentro de um tk.Frame "etbl"
+  - linha de destaque azul no topo (mesma cor do card "2. CSV de comparação")
+  - título do frame: "CSV carregado"
+  • Aba Comparar: a treeview passa a estar dentro de um tk.Frame "ctbl"
+  - linha de destaque azul no topo (mesma cor do card "CSV B")
+  - título do frame: "CSV de comparação"
+  • Em ambos os casos a treeview e as scrollbars passam a ser filhas do frame interior;
+    a ordem de empacotamento (hotkeys/painéis em baixo) mantém-se
+
+49. Painel de Referência — renomeado
+--------------------------------------------------
+  • Título do cabeçalho do painel: "Referência" → "CSV de Referência"
+  • Linha de destaque verde do cabeçalho mantida
+
+50. Aba Comparar — barra de botões no lugar da status bar
+--------------------------------------------------
+  • A antiga status bar (label "Selecciona dois CSVs e clica em Comparar") substituída
+    por uma barra de botões _cmp_btn_bar (estilo toolbar, bg2 + separador no topo)
+  • Lado esquerdo da barra reservado para futuras adições de botões
+  • O texto de estado (vc_status) foi reposicionado no lado direito da mesma barra
+    para não se perder o feedback das comparações
+
+51. Re-aplicação de correcções da sessão anterior
+--------------------------------------------------
+  • Os pontos 41–44 não estavam presentes no ficheiro carregado nesta iteração;
+    foram reaplicados em conjunto com as alterações 45–50
+  • RichPresence.disable(): deixou de depender de _active; fecha _rpc sempre que existir
+  • Barra de progresso do update: estilo "Themed.Horizontal.TProgressbar" (thickness 18)
+
+
+
+══════════════════════════════════════════════════════════════════════════════
+ v1.5 · 2026-05-18
+══════════════════════════════════════════════════════════════════════════════
+
+52. Lang files — novas keys e correcção de strings hardcoded
+--------------------------------------------------
+  • Identificadas 6 strings hardcoded no .py (sem suporte a lang files):
+  - "CSV carregado" (título do frame da tabela do editor)
+  - "CSV de comparação" (título do frame da tabela do Comparar)
+  - "CSV de Referência" (cabeçalho do painel de referência)
+  - "Sincronizar:" (label dos radiobuttons de direcção)
+  - "Editor →" e "← Referência" (textos dos próprios radiobuttons)
+  • lang_pt.ini — alterações:
+  - ref_panel_title: "Referência" → "CSV de Referência"
+  - Adicionado em [editor]: table_csv_title, sync_dir_label, sync_dir_editor, sync_dir_ref
+  - Adicionado em [compare]: table_title
+  • lang_en.ini — alterações:
+  - ref_panel_title: "Reference" → "CSV Reference"
+  - Adicionado em [editor]: table_csv_title = Loaded CSV; sync_dir_label = Sync:; sync_dir_editor = Editor →; sync_dir_ref = ← Reference
+  - Adicionado em [compare]: table_title = CSV comparison
+  • .py corrigido: todas as 6 strings substituídas por T() com as chaves correspondentes
+  • Nota: T("editor.ref_panel_title") também é usado no título do diálogo de pesquisa da referência (linha 2013) — ficará automaticamente correcto nos dois idiomas
+
+
+53. Definições — botão Guardar inativo até haver alterações + aviso removido
+--------------------------------------------------
+  • Rastreamento de alterações: variáveis _init_lang, _init_theme, _init_discord guardam os valores iniciais
+  • Trace em lang_var, theme_var, discord_var: ao mudar qualquer valor, _check_dirty activa/desactiva save_btn_w
+  • Botão Guardar criado com state="disabled" (cinzento) e só fica "normal" (verde) quando há alterações
+  • messagebox.showinfo removido do _save() — o botão a cinzento já serve de feedback de estado guardado
+
+54. Rich Presence — continuava sempre activo mesmo ao desligar
+--------------------------------------------------
+  • Causa raiz: RichPresence.__init__() chama sempre _connect() → liga ao Discord independentemente das definições
+  • O disable() nunca era chamado ao arranque mesmo com discord_rpc = "false" nas definições
+  • Correcção: no bloco de arranque (if __name__ == "__main__"), após criar rpc:
+    se s.get("discord_rpc", "true") == "false" → rpc.disable()
+  • A partir de agora, a preferência guardada é respeitada desde o primeiro segundo
+
+55. Aba Merge — tabela dentro de frame "LOCRES modificado" + barra de botões
+--------------------------------------------------
+  • Treeview da aba Merge envolvida num tk.Frame "mtbl" (row=5 no grid de wrap)
+  • Linha de destaque no topo: cor do card "1. Locres base" = C["accent"]
+  • Título do frame: T("merge.table_title") → PT="LOCRES modificado" / EN="Modified LOCRES"
+  • Barra de botões _mg_btn_bar para futuras adições (lado direito do header, como na aba Comparar)
+  • lang_pt.ini e lang_en.ini: adicionada chave table_title na secção [merge]
+
+56. Aba Importar — segundo card (CSV traduzido) com cor azul
+--------------------------------------------------
+  • Função file_card recebeu parâmetro color=None; usa C["accent"] como cor default
+  • file_card(1, ..., color=C["blue"]) → linha lateral e ícone do card 2 ficam azuis (igual ao CSV B)
+
+57. Aba Editor — key strip entre hotkeys e tabela; botões maiores; minsize ajustada
+--------------------------------------------------
+  • _ed_key_var criado antecipadamente (antes de ep.pack) para ser partilhado pelos dois painéis
+  • Novo frame "ks" (key strip) adicionado com side="bottom" entre hk_ed e etbl:
+    - linha de destaque accent no topo + label "Key:" + Entry readonly com _ed_key_var
+    - mostra sempre a key seleccionada mesmo sem o painel de edição expandido
+  • Botões do frame do fundo (reordenar / exportar) com ipady=4 — ligeiramente maiores
+  • minsize da janela principal: 960×700 → 960×740
+
+58. Janela de Definições — mais alta para a barra de progresso não ficar escondida
+--------------------------------------------------
+  • Geometria de abertura: 460×360 → 460×420 — dá espaço ao Progressbar (thickness=18 + padding)
+
+59. Auto-update — timeout do batch aumentado
+--------------------------------------------------
+  • "timeout /t 4" → "timeout /t 8" — mais tempo para o processo anterior terminar antes de copiar e relançar
+
+60. Erro "Failed to load Python DLL" após update (imagem 1) — explicação
+--------------------------------------------------
+  • Causa mais provável: antivírus (ex. Windows Defender) bloqueia a extracção de python314.dll
+    para a pasta _MEI... do PyInstaller ao relançar o novo exe
+  • Solução: adicionar a pasta da aplicação e o Temp do utilizador às exclusões do antivírus
+  • O timeout aumentado (ponto 59) atenua casos de conflito de timing, mas não resolve o AV
+  • Alternativa definitiva: compilar com --onedir em vez de --onefile (elimina a extracção temp)
+
+61. Sobreposição Discord (overlay) — posição não controlável pelo código
+--------------------------------------------------
+  • A posição dos ícones da sobreposição Discord (voz/chamada) é gerida pelo próprio Discord
+  • Não existe API pypresence nem parâmetro RPC que controle onde o Discord renderiza o overlay
+  • O utilizador pode ajustar a posição nas Definições do Discord → Sobreposição no jogo
+
+
+62. Aba Editor — key strip "Key:" removido
+--------------------------------------------------
+  • Frame ks (key strip entre hotkeys e tabela) eliminado — era redundante com o painel de edição
+  • minsize da janela principal: 960x700 (reposto ao valor anterior)
+
+63. Aba Merge — status bar acima do frame substituída por barra de botões
+--------------------------------------------------
+  • Substituída a antiga tk.Frame bg3 com o label "Selecciona os dois ficheiros..."
+    por uma barra de botões _mg_btn_bar_top (estilo bg2 + separador no topo)
+  • Status vm_status movido para o lado direito da barra (igual ao Comparar)
+
+64. Painel CSV de Referência — reorganização da barra de pesquisa
+--------------------------------------------------
+  • Checkbutton "Sincronizar scroll por key" removido do cabeçalho e movido para a barra sb
+  • Radiobuttons de direcção passaram para tk.Radiobutton nativo para suportar state=disabled
+  • Trace em _ref_sync: _upd_radios activa/desactiva os radios conforme o estado do checkbox
+  • Organização: [Procurar] | [checkbox Sincronizar] | [Radio Editor] [Radio Referencia]
+
+65. Definições — barra de progresso sempre visível
+--------------------------------------------------
+  • Removido pb.grid_remove() — progressbar sempre visível
+  • Estilo revertido para default ttk — tamanho normal
+  • Janela de Definições: geometria 460x420 → 460x440
+
+66. Definições — botão Guardar: comportamento visual corrigido
+--------------------------------------------------
+  • Removida a mudança de bg em _check_dirty (causava flash visual ao activar)
+  • Botão criado com bg="#2a4a2a", fg=green; só o state muda (disabled/normal)
+
+67. Ícone da janela — caminhos de fallback + reaplicar após rebuild
+--------------------------------------------------
+  • App.__init__: procura o .ico em ASSETS/Data/ e BASE/Data/ (fallback pós-update)
+  • Armazena em self._app_icon para ser partilhado por todos os diálogos
+  • _rebuild(): reaplicar via after(50,...) — reaparece após mudança de tema
+  • Se .ico não estiver no pacote PyInstaller é um problema de build (add-data no spec)
+
+
+68. Build spec — corrigido para PyInstaller 6+ e assets em falta
+--------------------------------------------------
+  • Removido block_cipher (eliminado no PyInstaller 6.0) e todas as referências a cipher=block_cipher
+  • Removido a.zipfiles do EXE (não existe no PyInstaller 6+)
+  • PYZ simplificado: PYZ(a.pure)
+  • Adicionado à datas: ('Lang', 'Lang') e ('Themes', 'Themes') — sem estes, idioma e temas não carregam
+  • Data/LocresToolsIcon.ico e Data/banner.png mantidos
+
+69. Janela de Definições — altura auto-ajustada ao conteúdo
+--------------------------------------------------
+  • Após construir todos os widgets: win.update_idletasks() + win.geometry com winfo_reqheight()
+  • A janela passa a ter sempre a altura certa independentemente do conteúdo ou tema
+
+70. Aba Comparar — frame "CSV de comparação": cor alterada para red (CSV A)
+--------------------------------------------------
+  • Linha de destaque e título do frame ctbl: C["blue"] → C["red"]
+
+71. Aba Importar — labels dos cards com cor igual ao ícone
+--------------------------------------------------
+  • file_card: label do título fg=C["fg3"] → fg=color (a cor do card)
+
+72. Aba Merge — labels dos cards com cor igual ao ícone; ícone no frame "LOCRES modificado"
+--------------------------------------------------
+  • file_card_m: label do título fg=C["fg3"] → fg=color
+  • Frame "LOCRES modificado" (mtbl_hdr): adicionado ícone U+1F4E6 do lado esquerdo do título
+
+73. Aba Comparar — ícones nos cards CSV A e CSV B
+--------------------------------------------------
+  • Loop dos cards reestruturado para incluir campo icon; adicionados U+1F4C4 (CSV A) e U+1F4CA (CSV B)
+
+74. Aba Editor — ícones nos 3 cards + checkbox inserir movido
+--------------------------------------------------
+  • Card 1 (CSV carregado): ícone U+1F4C2 (pasta aberta), cor accent
+  • Card 2 (CSV comparação): ícone U+1F50D (lupa), cor blue
+  • Card 3 (CSV referência): ícone U+1F4CB (clipboard), cor green
+  • Checkbox "Inserir nas posições do CSV" movido para dentro de inn2_hdr (card 2), side=right
+  • Removido o Checkbutton standalone de top
+
+75. Painel CSV de Referência — ícone no cabeçalho
+--------------------------------------------------
+  • hdr_inn: adicionado label com U+1F4CB (clipboard) verde antes do título
+
+76. Aba Editor — key strip restaurado; Key row removido do ep
+--------------------------------------------------
+  • Frame ks (Key strip entre hotkeys e tabela) restaurado
+  • Key row (kr) removido do ep — agora só o key strip mostra a key seleccionada
+  • ep fica apenas com a linha de destaque + barra de botões (bb)
+
+77. Painel CSV de Referência — barra de pesquisa: aspecto de buttons + estilo do Comparar
+--------------------------------------------------
+  • sb alterado de bg3 para bg2 com separador no topo (igual a _cmp_btn_bar do Comparar)
+  • Checkbutton Sincronizar: indicatoron=0 — aspecto de botão toggle
+  • Radiobuttons Editor/Referência: indicatoron=0 — aspecto de botões radio
+  • Enable/disable dos radios via trace em _ref_sync mantido
+
+
+78. Instrução: .txt apenas (sem .md até novo aviso)
+--------------------------------------------------
+  • A partir desta iteracção só é actualizado o .txt; .md será gerado quando pedido
+
+79. Aba Importar — file_card refactorizada (pack) + botões coloridos + novas captions
+--------------------------------------------------
+  • file_card migrada de grid para pack (icon imediatamente à direita da barra de cor)
+  • Adicionado parâmetro btn_key; botões usam mkbtn_c com a cor do card
+  • Card 1 (Locres original): ícone 📦, botão T('import.open_locres')
+  • Card 2 (CSV traduzido): ícone 📊, botão T('import.open_csv')
+  • Card 3 (Locres saída): ícone 💾 cor green, botão T('import.save_locres')
+  • Lang PT e EN: adicionados open_locres, open_csv, save_locres
+
+80. Aba Comparar + Aba Editor — ícones nos frames de tabela
+--------------------------------------------------
+  • Compare: ctbl recebe header row com ícone 📄/red + título
+  • Editor: etbl cor alterada de blue para accent; header row com ícone 📂/accent + título
+
+81. Aba Editor — wrapper frame laranja (ed_tools) para as barras de ferramentas
+--------------------------------------------------
+  • Novo tk.Frame ed_tools com linha laranja no topo, sem título
+  • tb (toolbar) e sb (search bar) passam a ser filhos de ed_tools
+  • ed_tools posicionado entre os cards e o frame CSV carregado
+
+82. Aba Editor — botão 'Procurar...' no card 3 renomeado
+--------------------------------------------------
+  • Botão do ref_r2 usa T('import.open_csv') = '📂 Abrir CSV'
+
+83. Aba Merge — ícones dos cards 1 e 2 alterados para 📦
+--------------------------------------------------
+  • file_card_m(0): 📦 (LOCRES base)
+  • file_card_m(1): 📦 (LOCRES novas keys)
+
+84. Painel CSV de Referência — barra de pesquisa: toggle mkbtn_c + mkradio_c
+--------------------------------------------------
+  • Checkbutton Sincronizar substituído por toggle frame+label com hover/select igual a mkbtn_c
+  • Radiobuttons de direcção restaurados para mkradio_c (aspecto de botão)
+  • _upd_radios: cursor hand2/vazio para indicar estado enable/disable
+
+85. Abas — aspecto de botões + ícones melhorados
+--------------------------------------------------
+  • TNotebook.Tab: background/foreground do tema; selected usa tab_active_bg/tab_active_fg
+  • Hover state: tab_hover_bg
+  • Editor CSV: ✏️ → 📝 nos lang files
+  • Merge Locres: 🔀 → 📦 nos lang files
+
+86. Progressbar — cores do tema + estilo reaplicado
+--------------------------------------------------
+  • _apply_ttk_style: Themed.Horizontal.TProgressbar usa C['pb_trough'] e C['pb_fill']
+  • pb widget volta a usar style='Themed.Horizontal.TProgressbar'
+  • thickness=14 (tamanho razoável e visível)
+
+87. Temas — novas chaves de cor
+--------------------------------------------------
+  • load_theme(): adicionados pb_trough, pb_fill, tab_bg, tab_fg, tab_active_bg, tab_active_fg, tab_hover_bg
+  • Gruvbox_Dark.ini: pb_trough=#3c3836, pb_fill=#b8bb26, tab_active_bg=#fabd2f, tab_active_fg=#282828
+  • Todos os outros temas herdam valores-padrão das cores já existentes
+
+
+88. Tema padrão alterado para Gruvbox Dark
+--------------------------------------------------
+  • load_settings fallback, load_theme na startup, e combo das Definições: 'catppuccin' → 'Gruvbox Dark'
+
+89. Posição dos ícones nos cards: alinhados com o topo (como na aba Merge)
+--------------------------------------------------
+  • Compare, Editor e Import: padx=(10,6), pady=(8,0) nos icon labels (era pady=8 = centrado)
+  • Merge já estava correcto — não foi alterado
+
+90. Janelas de Definições e Info: uma só instância
+--------------------------------------------------
+  • _settings_win e _info_win armazenam referência; se janela existe, faz lift() e sai
+  • WM_DELETE_WINDOW limpa o atributo ao fechar
+
+91. Definições: ícone 🛠️ no cabeçalho + botões coloridos
+--------------------------------------------------
+  • Header da janela: row com 🛠️ + label 'Definições' (antes era só label)
+  • Botão Definições na barra: mkbtn_c accent + T('app.settings_btn') = '🛠️  Definições'
+  • Botão Info: mkbtn_c blue + T('app.info_btn') = 'ℹ  Info'
+  • Lang PT/EN: settings_btn e info_btn actualizados
+
+92. Janela Definições: auto-fit melhorado
+--------------------------------------------------
+  • update() em vez de update_idletasks() + min height 400px + width 480px
+
+93. Aba Comparar: botões de selecção de ficheiro coloridos + chaves de tradução separadas
+--------------------------------------------------
+  • CSV A: mkbtn_c red, T('compare.browse_a') = '📂 Abrir CSV A'
+  • CSV B: mkbtn_c blue, T('compare.browse_b') = '📂 Abrir CSV B'
+  • browse_a e browse_b adicionados a lang PT e EN
+
+94. Cores dos filtros e botões
+--------------------------------------------------
+  • Editor 'Todas': C['fg'] → C['yellow'] (= 'Exportar modificadas')
+  • Compare 'Tudo': C['accent'] → C['yellow']
+  • Compare label 'Mostrar': bg corrigido de C['bg'] para C['bg2'] (corresponde à toolbar)
+  • Editor 'Guardar como...': C['fg'] → C['blue'] (= 'Importar no Editor')
+
+95. Card 2 do Editor: checkbox 'Inserir nas posições' → aspecto de botão
+--------------------------------------------------
+  • indicatoron=0, bg=bg3, selectcolor=tint(blue), relief=flat, bd=1, padx=8, pady=3
+  • .config(state=...) continua a funcionar (tk.Checkbutton nativo)
+
+96. LOCRES capitalizado em toda a app
+--------------------------------------------------
+  • Lang PT e EN: 'locres'/'Locres' → 'LOCRES' nas strings visíveis ao utilizador
+  • Não alteradas variáveis, funções, extensões de ficheiro, nem imports do Python
+
+
+== PEDIDOS REGISTADOS PARA PROXIMAS ITERACOES ==
+  - Import tab: novo tk.Frame com tabela para mostrar LOCRES aberto/final (PanedWindow)
+  - Hotkeys panels: collapsible/expandable
+  - TODAS as cores como entradas separadas no ficheiro de tema
+  - TODOS os labels/icones nas ficheiros de Lang
+  - Sync checkbox: activar só quando etree tiver conteúdo
+  - Radiobuttons de direcção: activar só quando sync ON
+
+
+97. Logging de crash automático
+--------------------------------------------------
+  • sys.excepthook = _crash_handler: interceta qualquer excepção não tratada
+  • Log guardado em BASE/Data/Logs/YYYY-MM-DD_HH-MM-SS.log
+  • Conteúdo: data, versão, traceback completo
+  • A pasta Logs é criada automaticamente se não existir
+
+
+══════════════════════════════════════════════════════════════════════════════
+ v1.6 · 2026-05-21
+══════════════════════════════════════════════════════════════════════════════
+
+98. Aba Importar — nova tabela LOCRES + toolbar + PanedWindow
+--------------------------------------------------
+  • Toolbar com linha laranja (accent), sem título, com botão 'Atualizar tabela'
+  • PanedWindow vertical: painel 1 = tabela LOCRES, painel 2 = log existente
+  • Tabela LOCRES: header accent (📦 + 'Ficheiro LOCRES'), colunas Key + Source
+  • _i_refresh_locres(): chama locres_to_csv para temp, lê CSV, popula treeview
+  • vi_locres.trace_add: auto-refresh 300ms após mudar o caminho do ficheiro
+  • Lang PT/EN: refresh_locres_btn, locres_table_title, open_locres, open_csv, save_locres
+
+99. Posição dos ícones — todos os cards convertidos para grid layout
+--------------------------------------------------
+  • Import file_card: pack → grid (icon row=0, col=1; título row=0, col=2; entry row=1; btn col=3)
+  • Compare loop: pack → grid idêntico
+  • Editor fr1, fr2, ref_fr: pack → grid; fr2 usa sub-frame _hdr2 para título + checkbox
+  • Todas as tabs ficam visúlmente iguais ao Merge (Image 6)
+
+100. Editor card 2 — checkbox 'Inserir nas posições' → aspecto de mkbtn_c
+--------------------------------------------------
+  • indicatoron=0, bg=tint(orange), fg=orange, selectcolor=orange, relief=flat, bd=0, padx=12, pady=4
+  • Cor orange para distinguir de 'Importar no Editor' (blue)
+  • .config(state=...) continua a funcionar nas chamadas existentes
+
+101. Tema Gruvbox Dark — chaves avançadas de personalização
+--------------------------------------------------
+  • Adicionadas 24 novas chaves: card_bg, card_accent1-3, entry_bg, entry_fg,
+    btn_default_bg, btn_default_fg, toolbar_bg, toolbar_sep, header_bg, header_fg,
+    tbl_bg, tbl_fg, tbl_hdr_bg, tbl_hdr_fg, tbl_sel_bg, tbl_sel_fg,
+    tbl_ref_sel_bg, tbl_ref_sel_fg, tbl_alt_row, hotkey_bg, hotkey_fg,
+    log_bg, log_fg, status_fg, dialog_bg, dialog_accent, pane_sash
+  • Todos com valores do Gruvbox Dark; outros temas herdarão defaults das chaves base
+
+
+102. Ficheiros de tema — actualizados com novas chaves + comentários
+--------------------------------------------------
+  • 7 temas actualizados: Nord, One Dark, Synthwave, Tokyo Night, Tropical, Cyberpunk, Monokai
+  • Cada tema tem agora 50 chaves de cor (15 base + 35 avançadas)
+  • Chaves base decoradas com comentário inline a explicar o propósito
+  • Chaves avançadas organizadas em secções com cabeçalhos de comentário:
+    - Barra de Progresso (pb_trough, pb_fill)
+    - Abas de Navegação (tab_bg, tab_fg, tab_active_*, tab_hover_bg)
+    - Cards de Ficheiro (card_bg, card_accent1-3)
+    - Campos de Texto (entry_bg, entry_fg)
+    - Botões (btn_default_bg, btn_default_fg)
+    - Barras de Ferramentas (toolbar_bg, toolbar_sep)
+    - Cabeçalhos de Secção (header_bg, header_fg)
+    - Tabelas e Listas (tbl_bg, tbl_fg, tbl_hdr_*, tbl_sel_*, tbl_ref_sel_*, tbl_alt_row)
+    - Painéis Especiais (hotkey_*, log_*, status_fg, dialog_*, pane_sash)
+  • Valores derivados coerentemente das cores base de cada tema
+  • Nomes das chaves mantidos em inglês para compatibilidade com load_theme()
+
+103. Janela de Definições — auto-fit corrigido definitivamente
+--------------------------------------------------
+  • Bug: x e y só estavam definidos no ramo else do if reopen_geo → NameError ao re-abrir
+  • Correcção: usa win.winfo_x() e win.winfo_y() APÓS a geometria ser aplicada
+  • after(1, _fit) garante que o cálculo corre depois do layout estar completo
+  • req_h + 4px de margem para evitar corte do último elemento
+
+
+104. Botão Info desactivado quando Definições está aberto
+--------------------------------------------------
+  • Novo método _set_info_btn_enabled(bool): altera cor/cursor do botão Info
+  • _open_settings(): chama _set_info_btn_enabled(False) ao abrir
+  • WM_DELETE_WINDOW das Definições: chama _set_info_btn_enabled(True) ao fechar
+  • _open_info(): retorna imediatamente se _settings_win existir
+  • self._info_btn_w: referencia guardada ao criar o botão Info
+
+105. Cabeçalho da janela de Definições — ícone e texto alinhados
+--------------------------------------------------
+  • Substituídos dois tk.Label separados por um único label com 🛠️ + texto
+  • No mesmo Label: fonte, cor e padding uniformes — sem desalinhamento de baseline
+
+106. Aba Importar — tabela LOCRES: coluna Target + overlay CSV laranja
+--------------------------------------------------
+  • Adicionada coluna 'tgt' (Target) à tabela; selectmode='extended'
+  • Tag 'translated': foreground = C['orange'] (laranja)
+  • _i_key_to_iid: dicionário {key: iid} construido em _i_refresh_locres
+  • vi_csv.trace_add: auto-chama _i_update_csv_overlay 300ms após mudar o CSV
+  • _i_update_csv_overlay: lê CSV, preenche coluna tgt, marca rows a laranja, selecciona todas
+  • _i_on_locres_select: ligado a <<TreeviewSelect>>; re-adiciona à seleção qualquer iid traduzido que saia
+  • _i_refresh_locres: chama _i_update_csv_overlay no final (para manter overlay se CSV já estava carregado)
+
+
+107. Hotkeys colapsáveis — Editor e Comparar
+--------------------------------------------------
+  • Editor: hk_ed dividido em _hk_hdr (cabeçalho clícavel) + hk_body (conteúdo)
+  • Cabeçalho mostra seta ▾/▸ + primeiro fragmento do hint
+  • Click em qualquer ponto do cabeçalho colapsa/expande hk_body via pack_forget/pack
+  • Comparar: filter_bar igualmente dividido em _fb_hdr + fb_inn colapsável
+  • Label 'Mostrar:' permanece visível no cabeçalho mesmo quando colapsado
+
+108. Botão 'Inserir nas posições do CSV' — cor corrigida + grey quando inativo
+--------------------------------------------------
+  • Estado inativo (disabled): bg=bg3, fg=fg3 (cinzento)
+  • Estado ativo (normal): bg=tint(yellow), fg=yellow (igual a 'Exportar modificadas')
+  • Estado selecionado (checked): selectcolor=yellow
+  • Os dois sítios que chamam .config(state=...) passam a actualizar também bg e fg
+
+109. Janela Definições — auto-fit corrigido definitivamente
+--------------------------------------------------
+  • Causa raiz: inner.pack(expand=True) fazia o frame expandir para preencher a janela
+    e winfo_reqheight() devolvia a altura actual da janela, não a altura mínima do conteúdo
+  • Correção: inner.pack(fill='x') sem expand — o frame tem a altura natural do conteúdo
+  • Geometria inicial: 480x1 (altura mínima) para que winfo_reqheight seja correcto
+  • _sx/_sy sempre definidos (tanto no ramo reopen_geo como no ramo normal)
+  • after(10, _fit): tempo suficiente para o tkinter processar o layout
+
+
+110. Hotkeys — estado persistido no .ini
+--------------------------------------------------
+  • hk_ed_open e hk_cmp_open adicionados ao load_settings() com fallback "1"
+  • _toggle_hk e _toggle_hk_cmp: guardam o estado via save_settings(self._s) a cada click
+  • Na reconstrução, o painel abre/fecha conforme o estado guardado (começa no estado anterior)
+
+111. Editor — cabeçalho dos hotkeys: "Hotkeys Info"
+--------------------------------------------------
+  • Substituído o fragmento do hint ("Duplo-clique...") pelo texto fixo "Hotkeys Info"
+
+112. Comparar — troca do colapsável: filtros estáticos, hotkeys colapsáveis
+--------------------------------------------------
+  • filter_bar (Mostrar: + radiobuttons) ficou estático — sempre visível
+  • _hk_cmp_outer (hotkeys) ficou colapsável com cabeçalho ▾/▸ + "Hotkeys Info"
+  • Estado persistido em hk_cmp_open
+  • Ordem de pack corrigida: filter_bar packed depois de _hk_cmp_outer → fica entre hotkeys e tabela
+
+113. Janela Definições — cabeçalho com ⚙️ + texto próximo
+--------------------------------------------------
+  • Substituído label único "⚙️ {T(...)}" — ícone ⚙️ não tem a largura dupla do 🛠️
+  • info_title e window_title actualizados nos lang files com ícones (ℹ, ⚙️)
+  • Código limpo: T("info.info_title") e T("settings.window_title") sem prefixos hardcoded
+
+114. Ícones movidos do código para os lang files
+--------------------------------------------------
+  • merge.browse_btn: removido "📂 " + T(...) do código; ícone no lang file
+  • info.info_title: removido "ℹ  " do f-string; ícone no lang file (ℹ  Info)
+  • settings.window_title: removido "⚙️ " do f-string; ícone no lang file (⚙️ Definições)
+  • merge.browse_btn: ícone corrigido de 📄 para 📦 (ícone correcto do LOCRES)
+
+115. Botão "Inserir nas posições" — texto legível quando seleccionado
+--------------------------------------------------
+  • trace em _ed_insert_at_ref: fg=C["bg"] (escuro) quando checked, fg=C["yellow"] quando unchecked
+  • selectcolor=_tint(C["yellow"]) para fundo amarelo claro quando marcado
+  • Estado disabled: bg=bg3, fg=fg3 (cinzento)
+
+116. Settings — "Guardar" → "Aplicar"
+--------------------------------------------------
+  • Botão de gravar usa T("settings.apply_btn")
+  • apply_btn já existia nos lang files do utilizador (✔  Aplicar [Enter])
+
+117. Settings — "Cancelar" → "Sair"
+--------------------------------------------------
+  • Botão usa T("settings.exit_btn")
+  • exit_btn = Sair / Exit adicionado aos lang files output
+
+118. Aba Importar — toolbar itool: botões de acção integrados, refresh removido
+--------------------------------------------------
+  • btn_row eliminado (row=3); botões Gerar LOCRES + Exportar CSV movidos para itool_inn
+  • Botão "Atualizar tabela" removido do itool
+  • itool mantém linha accent no topo; PanedWindow desceu de row=5 para row=4
+
+119. Editor — search bar (sb) com a mesma cor da toolbar (tb)
+--------------------------------------------------
+  • sb: bg=C["bg3"] → bg=C["bg2"] (uniforme com o frame toolbar acima)
+  • Radiobuttons, labels e separador de sb actualizados para bg2
+
+120. Aba Importar — overlay CSV reescrito completamente
+--------------------------------------------------
+  • Entradas EXISTENTES (no LOCRES e CSV): Target preenchido só se CSV tiver tradução; tag original mantida (sem laranja)
+  • Entradas NOVAS (só no CSV): inseridas na posição relativa do CSV via tree.index(last_ref_iid)+1
+  • _i_new_iids: set de iids das linhas novas; apagadas no reset do overlay
+  • _i_original_tags: dict iid→tag original para reset correcto
+  • Sem selecção forçada — laranja vem só do tag (selecção normal = verde)
+  • IL.Treeview: estilo com selecção verde (igual a LT/ED); laranja só do tag "translated"
+
+121. Aba Importar — contadores Entradas/Novas no cabeçalho da tabela
+--------------------------------------------------
+  • _i_count_total (StringVar): "Entradas: X" — actualizado em _i_refresh_locres
+  • _i_count_new (StringVar): "Novas: X" em laranja negrito — actualizado em _i_update_csv_overlay
+  • Posição: à direita do frame loc_hdr, mesmo nível que "Ficheiro LOCRES"
+  • Ficam vazios enquanto não há ficheiros carregados; "Novas" só aparece se existirem
+
+122. Crash logging — limite de 5 ficheiros com rotação
+--------------------------------------------------
+  • MAX_LOGS = 5: lista logs existentes ordenados por data de modificação
+  • Se ≥ 5 ficheiros: reutiliza o nome do mais antigo (sobrescreve)
+  • Se < 5 ficheiros: cria novo com timestamp actual
+
+123. Fixes de crash / regressões
+--------------------------------------------------
+  • card 2 editor: r2 = tk.Frame(...) estava em falta após revert do botão checkbox → NameError corrigido
+  • pack(in_=r2) eliminado (tkinter não permite reparenting) — checkbox permanece em _hdr2
+  • ConfigParser inline_comment_prefixes: só ";" (não "#") para não comer cores hex
+
+
+124. Aba Editor — tag "cmp_new" (teal) para entradas novas do CSV de comparação
+--------------------------------------------------
+  • etree.tag_configure("cmp_new", foreground=C["cyan"], background="#0a1e20")
+  • _ed_pop_all: se key ∈ _ed_cmp_added_keys → substitui tag base por "cmp_new"
+  • Laranja da tabela já estava associado a outra situação; teal/azul distingue entradas novas
+
+125. Radiobuttons Editor/Referência — completamente inertes quando sync desactivado
+--------------------------------------------------
+  • Substituídos mkradio_c por botões custom com guard: verificam _ref_sync.get() antes de qualquer evento
+  • Quando desactivados: <Enter>, <Leave>, <Button-1> retornam imediatamente (sem efeito visual/funcional)
+  • Ambos usam C["accent"] (mesma cor)
+  • _sync_master.trace_add adicionado para actualizar cores quando selecção muda
+  • _upd_radios: greying completo (bg3/fg3) quando sync OFF; restaura estado seleccionado quando ON
+
+126. Checkbox "Inserir nas posições do CSV" — cores iguais ao sync toggle
+--------------------------------------------------
+  • Desactivado (state=disabled): bg=bg3, fg=fg3
+  • Enabled+desmarcado: bg=bg2, fg=fg3 (igual ao sync OFF)
+  • Enabled+marcado: bg=C["accent"], fg=C["bg"] (igual ao radio Editor seleccionado)
+  • Hover: activebackground=C["accent"], activeforeground=C["bg"]
+
+127. Checkbox "Sincronizar scroll por key" — cor de activado = "Importar no Editor" (blue)
+--------------------------------------------------
+  • _stint = _tint(C["blue"]) (era green)
+  • ON: bg=_tint(blue), fg=blue; hover ON: bg=blue, fg=C["bg"]
+
+128. Ícones adicionados aos lang files (PT e EN) para botões/radios/checkboxes sem ícone
+--------------------------------------------------
+  • filter_only_a: "A→", filter_only_b: "←B"
+  • filter_diff: "≠", filter_all (compare): "≡ Tudo", filter_all (editor): "≡ Todas"
+  • filter_modified: "✏", filter_empty: "○"
+  • ref_sync_label: "🔗 Sincronizar scroll por key"
+  • insert_at_ref: "📌 Inserir nas posições..."
+  • exit_btn: "✕ Sair"
+
+== PENDENTES ==
+  • Ícones nos radiobuttons/checkboxes do lang: verificar se todos ficaram com ícone correcto
+
+129. Função add_tip() — tooltip temático global
+--------------------------------------------------
+  • Nova função utilitária add_tip(widget, text, delay=600, font_size=9, offset=(0,4))
+  • Usa cores do tema actual (C dict global): bg=bg3, fg=fg, borda=accent
+  • Delay configurável (ms antes de aparecer)
+  • Fonte e offset configuráveis
+  • Prova de conceito testada no checkbox _ref_pos_cb com sucesso
+  • Função mantida no código para uso futuro (ver ToDo #4)
+
+130. Checkbox "Inserir nas posições" — posicionamento corrigido e bloqueado
+--------------------------------------------------
+  • Problema: padx não movia o widget com sticky="e" na coluna errada
+  • Solução: spacer em col1 com weight=1; checkbox em col1 sticky="e" padx=(0,190)
+  • Resultado: margem direita fixa de 190px — respeitada ao redimensionar janela
+  • Borda direita do checkbox alinhada verticalmente com a borda direita do entry abaixo
+
+131. Tooltip adicionado ao checkbox _ref_pos_cb
+--------------------------------------------------
+  • add_tip(self._ref_pos_cb, T("editor.insert_at_ref"))
+  • Mostra "📌 Inserir nas posições do CSV de referência" ao hover (600ms)
+
+
+
+══════════════════════════════════════════════════════════════════════════════
+ v1.7 · 2026-05-22
+══════════════════════════════════════════════════════════════════════════════
+
+
+132. Ícone do checkbox "Inserir nas posições" — substituído por símbolo Unicode
+--------------------------------------------------
+  • Substituído emoji 📌 por símbolo Unicode ⋮→ (responde ao fg do tema)
+  • Emoji 📌 era colorido pelo sistema e não mudava com estado do botão
+  • ⋮→ muda de cor com checked/unchecked, integra melhor no tema
+  • Alterado apenas nos lang files (insert_at_ref em [editor])
+  • Tooltip mantém o texto completo via add_tip()
+
+133. Modo Botão — implementação completa
+--------------------------------------------------
+  • Renomeado de "Modo Compacto" para "Modo Botão" nos lang files
+  • Checkbox nas Definições → Aparência: activa/desactiva modo
+  • Estado guardado em Settings.ini (icons_only = true/false)
+  • Aplicado automaticamente no arranque via _reg()
+  • Sistema de registo:
+    - _reg(widget, text)       → tk.Button (só muda text)
+    - _reg_lbl(widget, text)   → tk.Label interior de mkradio_c
+    - _reg_radio(frame, text)  → detecta Label dentro do frame mkradio_c
+  • Tooltips adicionados automaticamente a todos os widgets registados
+  • _check_dirty inclui icons_only — botão Guardar activa ao mudar opção
+
+134. Registo completo de botões, radios e checkboxes no Modo Botão
+--------------------------------------------------
+  Registados todos os widgets que mudam em Modo Botão:
+  • Header: Definições, Info
+  • Import: Gerar LOCRES, Exportar CSV, Abrir (cards A/B/C)
+  • Compare: Comparar, Exportar, Abrir A/B, filtros (Todas/Só A/Só B/Diferentes)
+  • Editor: Abrir CSV, Save As, Reset Linha, Reset Tudo, Export Mod, Export Sel,
+            Search, Abrir CSV comparação, Abrir referência, Search ref,
+            Reordenar, filtros (Todas/Modificadas/Vazias)
+  • Merge: Analisar, Guardar LOCRES, Abrir A/B
+
+135. Tooltip melhorado — segue a ponta do rato
+--------------------------------------------------
+  • Tooltip agora aparece na posição do cursor (e.x_root + 12, e.y_root + 16)
+  • Segue o cursor enquanto o rato se move dentro do widget (<Motion>)
+  • Aparece onde o rato estiver quando o delay (600ms) terminar
+  • Comportamento natural igual ao tooltip nativo do sistema
+
+136. Botões Definições + Info — tamanho reduzido e uniformizado
+--------------------------------------------------
+  • px=6, width=4 (era px=12, width=8) — metade do tamanho anterior
+  • Ambos com dimensões iguais
+  • Ícone 🛠️ reposto (foi temporariamente mudado para ⚙ mas revertido)
+  • Botão Sair das Definições movido para side="right"
+
+137. Botões Compare (barra inferior) — dimensões igualadas ao Editor
+--------------------------------------------------
+  • px=8 (default), ipady=4 — igual à barra ep do Editor
+  • Era px=12/14, ipady=3 — ficavam mais finos em Modo Botão
+
+138. Sistema de crash log melhorado — captura erros de arranque
+--------------------------------------------------
+  • imports datetime e traceback movidos para o topo do ficheiro
+  • try/except à volta de App(s, rpc) — gera log se o app crashar no arranque
+  • app.report_callback_exception override — captura erros em callbacks tkinter
+  • Erros que antes não geravam log agora são registados corretamente
+
+
+139. Tooltips no painel "CSV de Referência" — correcção completa
+--------------------------------------------------
+  • Problema raiz: binds de <Enter>/<Leave> em _make_dir_btn e _sync_fr/_sync_lbl
+    estavam sem add=True — sobrescreviam os handlers do add_tip
+  • Correcção: add=True em todos os binds de hover do painel de referência
+  • add_tip reescrito com suporte a triggers (lista de widgets):
+    - triggers=[fr, lbl] para Frame+Label compostos
+    - triggers=[_hdr2] para checkbox disabled (frame pai captura eventos)
+  • <Leave> usa winfo_containing para não esconder tooltip ao mover entre widgets irmãos
+  • Checkbox _ref_pos_cb: tooltip via trigger=_hdr2 (funciona mesmo disabled)
+  • Sync toggle: triggers=[_sync_fr, _sync_lbl]
+  • Direction buttons (Editor/Ref): triggers=[fr, lbl] dentro de _make_dir_btn
+
+140. Botões Settings/Info — Frame+Label para centramento perfeito
+--------------------------------------------------
+  • Substituídos tk.Button por Frame+Label via função local _mk_hdr_btn()
+  • Resolve descentramento do emoji 🛠 causado por variation selector U+FE0F
+  • U+FE0F removido dos lang files (lang_pt.ini e lang_en.ini)
+  • Settings fica no extremo direito, Info à sua esquerda
+  • _set_info_btn_enabled compatível via winfo_children()
+
+141. Flag _ICONS_ONLY global — tooltips só em Modo Botão
+--------------------------------------------------
+  • add_tip._show() verifica _ICONS_ONLY antes de mostrar
+  • Inicializado no arranque a partir de settings.ini
+  • Actualizado por _apply_icon_mode()
+  • Regra documentada: tooltips só activos quando Modo Botão está ligado
+
+142. Sidebar de navegação lateral — Modo Botão (#7)
+--------------------------------------------------
+  • Modo normal: tabs ttk no topo com ícone + texto (comportamento original)
+  • Modo Botão: sidebar de ícones à esquerda + tabs ttk ocultas
+  • Estilo "NoTabs.TNotebook" — layout vazio nas tabs derivadas (invisíveis)
+  • Sidebar: Frame vertical bg2, 4 botões Frame+Label com ícone size 16
+  • Aba activa: bg=accent, fg=bg — inactiva: bg=_tint(accent), fg=accent
+  • Hover: bg=bg4, fg=fg — separador vertical bg4 entre sidebar e conteúdo
+  • Tooltips via add_tip com triggers=[fr, lbl]
+  • _update_sb_active() sincroniza botão activo com <<NotebookTabChanged>>
+  • _update_tab_layout(icons_only) chamado no final de cada _rebuild()
+
+143. Header — label dinâmico conforme modo
+--------------------------------------------------
+  • Modo Botão activo: "LocresTools vX.X  —  (nome da aba activa)"
+    actualiza automaticamente ao mudar de aba na sidebar
+  • Modo Botão inactivo: comportamento original
+    ("LocresTools vX.X" ou "LocresTools vX.X  —  /caminho" ao carregar ficheiro)
+  • Carregar ficheiro em Modo Botão não altera o header
+
+144. Aba Editor — reorganização das toolbars (Modo Ícone)
+--------------------------------------------------
+  • Adicionado divider (bg4, width=1) após o botão "Exportar seleccionadas" na toolbar 1
+  • Botão "Procurar" movido da toolbar 2 para a toolbar 1, logo após o divider
+  • Radiobuttons de filtro (Todas/Modificadas/Vazias) movidos para a toolbar 1, alinhados à direita
+  • Cor do radiobutton "Todas" alterada de C["yellow"] para C["blue"] (mesma cor do botão "Guardar como")
+  • Toolbar 2 mantém-se com o label de status (sem botão de pesquisa nem radiobuttons)
+
+145. Toolbar do Editor — toggle por Modo Botão
+--------------------------------------------------
+  • O layout do ponto 144 passa a fazer parte do Modo Botão (não permanente)
+  • Modo normal: Procurar + filtros na toolbar 2 (sb), comportamento original
+  • Modo Botão: Procurar + filtros na toolbar 1 (tbr) com divider, layout do ponto 144
+  • _ed_setup_toolbar_extras(icons_only): destrói e recria os extras conforme o modo
+  • Chamado em _apply_icon_mode() e no arranque via _rebuild()
+  • self._ed_tbr e self._ed_sb guardados como referências para o toggle
+
+146. botoesEspecificos — categoria criada
+--------------------------------------------------
+  • Grupo de botões imunes a qualquer setting do Modo Botão
+  • Registados com _reg_fixed() — tooltip activo mas NÃO em _icon_widgets
+  • Botões: Gerar LOCRES, Exportar CSV (Import); Comparar, Exportar (Compare);
+    Reordenar, Exportar Sel, Exportar Mod (Editor); Analisar, Guardar LOCRES (Merge)
+  • Botões da sidebar adicionados à categoria
+  • Documentados em PROJECT_KNOWLEDGE.md (secção 🔴 BOTÕES ESPECÍFICOS)
+
+147. Modo Botão — font size 16 nos ícones
+--------------------------------------------------
+  • mkbtn_c aceita parâmetro fsize= (default=10)
+  • Em Modo Botão: font size muda para 16 em todos os widgets de _icon_widgets
+  • Em modo normal: font size restaurado para o valor original (guardado em orig_font no tuplo)
+  • botoesEspecificos: fsize=10 fixo, nunca afectados
+
+148. Botões ✕ — altura em Modo Botão
+--------------------------------------------------
+  • r2 e ref_r2 convertidos de pack para grid (sticky="ns" nos botões)
+  • Em Modo Botão: botões ✕ e Abrir usam sticky="ns" — altura igual ao Entry
+  • self._btn_x_cmp, self._btn_x_ref, self._btn_import_cmp, self._btn_open_ref guardados
+
+149. Renomear "Repor entrada" → "Desfazer" e ícone ✕
+--------------------------------------------------
+  • reset_row_tbar / reset_row_btn / ctx_reset_row → "↩ Desfazer" (PT e EN)
+  • Botões ✕ fazem parte do Modo Botão (altura aumentada)
+  • ToDo #8: Outline buttons — cor guardada no tema; bloqueado por tk.Button
+
+
+150. Modo Botão — toggle corrigido
+--------------------------------------------------
+  • _rebuild() agora limpa _icon_widgets=[] no início — evitava acumulação de widgets destruídos
+  • orig_font hardcoded em _reg/_reg_lbl/_reg_cb (evita problema com cget("font") do tkinter)
+  • Botões ✕ e Abrir em frames com grid — removido pack/unpack indevido em _apply_icon_mode
+  • _ed_setup_toolbar_extras chamado após self._ed_sb ser definido (ordem corrigida)
+  • Modo Botão e modo normal agora completamente diferenciados
+
+
+
+══════════════════════════════════════════════════════════════════════════════
+ v1.8 · 2026-05-22
+══════════════════════════════════════════════════════════════════════════════
+
+151. Renomeação: Modo Botão → Style 2 / Modo Normal → Style 1
+--------------------------------------------------
+  • Style 1 = modo normal (tabs no topo, texto nos botões, layout original)
+  • Style 2 = modo ícone/botão (sidebar, só ícones, tooltips, font 16)
+  • A key interna mantém-se "icons_only" no Settings.ini
+  • Lang files actualizados: "Style" como label, "Style 2 (Style 1 é o modo normal)"
+  • Todos os ficheiros de documentação actualizados
+
+
+152. Modo Botão Transparente — sistema implementado
+--------------------------------------------------
+  • Subopção do Style 2: checkbox "Remover fundo dos botões" nas Definições
+  • Só activo quando Style 2 está ligado (disabled caso contrário)
+  • Key "no_btn_bg" adicionada ao Settings.ini e load_settings()
+  • _reg_transp(widgets, orig_bg): regista lista Frame+Label
+  • _reg_transp_btn(widget, color): regista tk.Button — substitui hover
+  • _reg_transp_radio(fr, color, variable, value): regista mkradio_c
+  • _apply_transparent_mode(enabled): liga/desliga — verifica _ICONS_ONLY
+  • _lighten(color, factor=0.6): mistura cor com branco — hover subtil
+  • Hover transparente: fundo mantém-se C["bg2"], texto muda para _lighten(color)
+  • _rest_bg() nos botões header: restaura bg correcto conforme estado actual
+  • _TIP_WIDGETS: set global que evita tooltips duplicados (add_tip protegido)
+  • Botões Settings e Info: primeiros componentes do modo transparente
+
+153. Modo Botão Transparente — botões registados
+--------------------------------------------------
+  • Aba Importar: 3 botões Abrir (accent, blue, green)
+  • Aba Comparar: 2 botões Abrir (accent, blue)
+  • Aba Merge: 2 botões Abrir
+  • Aba Editor:
+    - Cards: Abrir CSV (accent), Importar (blue), ✕✕ (red×2), Abrir ref (green)
+    - Toolbar 1: Save As (blue), Desfazer (orange), Reset All (red)
+    - Toolbar 1: Export Mod (yellow), Export Sel (green), Reordenar (yellow)
+    - Toolbar 1/2: Search btn (accent), Search ref (green)
+    - Filtros: Todas/Modificadas/Vazias via _reg_transp_radio
+
+154. Toolbar Editor — reorganização
+--------------------------------------------------
+  • Removidos "Exportar Modificadas" e "Exportar Seleccionadas" da barra bb
+  • Barra bb simplificada: só linha accent decorativa
+  • "Reordenar por Referência" movido para toolbar 1 com divider próprio
+  • "Reordenar" saiu dos botoesEspecificos — agora em _reg + _reg_transp_btn
+  • Toolbar 1 final: [💾][↩][✖] | [💛 Mod][🟢 Sel] | [↕ Reordenar] | [🔍] [≡✏○→]
+
+155. Style 2 — arranque e checkbutton
+--------------------------------------------------
+  • _rebuild() chama after(10, _apply_icon_mode) em vez de _update_tab_layout
+  • Garante que text/font/transparente são aplicados correctamente no arranque
+  • Checkbutton "Inserir nas posições": padx=(0,90) em Style 2, (0,190) em Style 1
+  • Ajuste automático em _apply_icon_mode ao alternar estilos
+
+
+156. Modo Botão Transparente — sidebar e botões de aba
+--------------------------------------------------
+  • Botões de aba seguem a norma do modo transparente
+  • Cores por aba: Importar=accent, Comparar=red, Editor=blue, Merge=green
+  • self._sb_colors = [accent, red, blue, green] guardado na sidebar
+  • Normal: bg=_tint(color) ou bg2 (transparente); seleccionado: bg=_tint(color) sempre
+  • Hover: bg=bg2 + fg=_lighten(color) em transparente; bg=bg4 + fg=fg em normal
+  • _update_sb_active verifica _transp para aplicar bg correcto
+  • _apply_transparent_mode chama _update_sb_active após toggle
+
+157. Botão de saída na sidebar
+--------------------------------------------------
+  • ⏏ (eject) com "Segoe UI Symbol" tamanho 20 — fundo da sidebar
+  • Cor vermelha (C["red"]), separador bg4 acima
+  • Style 2 apenas — não aparece em Style 1 (sidebar oculta)
+  • Segue modo transparente: hover clareia texto, sem fundo
+  • Tooltip: T("app.exit_tip") = "⏏ Sair" — key na secção [app]
+  • _reg_transp para toggle de fundo; sem _reg_lbl (ícone fixo)
+  • Correcção: exit_tip estava em [editor] — movida para [app]
+
+══════════════════════════════════════════════════════════════════════════════
+ v1.8.5 · 2026-05-23
+══════════════════════════════════════════════════════════════════════════════
+
+158. Aba Importar — botões de acção reposicionados
+--------------------------------------------------
+  • Frame itool movido para column=1 ao lado dos 3 cards (rowspan=3)
+  • Botões agora verticais: Gerar LOCRES no topo, Exportar CSV no fundo
+  • PanedWindow (tabela) ocupa columnspan=2 em row=3
+  • Botões afastados para as pontas (side="top" e side="bottom")
+
+159. Gerar LOCRES + Exportar CSV — saem dos botoesEspecificos
+--------------------------------------------------
+  • _reg_fixed → _reg + _reg_transp_btn
+  • Entram no Style 2 (ícone + font) e Modo Botão Transparente
+  • Ícone Gerar LOCRES: ▶ → ⚙ (lang_pt.ini e lang_en.ini)
+  • icon_size=32 — ícones maiores em Style 2
+  • Parâmetro icon_size adicionado a _reg(widget, text, icon_size=16)
+  • _apply_icon_mode usa entry[6] para icon_size por widget
+
+
+160. Aba Comparar — status bar movida para largura total
+--------------------------------------------------
+  • sb movida de dentro do top para parent (após top_wrap)
+  • Largura total igual à tabela — mesma posição que na Merge
+
+161. Aba Comparar — cards em grid igual à Merge
+--------------------------------------------------
+  • Cards CSV A e CSV B mudados de pack para grid
+  • fr.grid(row=_crow, column=0, sticky="ew", pady=(0,4))
+  • top.columnconfigure(0, weight=1) — igual à estrutura da Merge
+
+162. Aba Comparar — ctool duplicado removido
+--------------------------------------------------
+  • Segundo bloco ctool criado por engano durante reestruturação removido
+
+
+163. Painel de referência — widgets adicionados ao Modo Botão Transparente
+--------------------------------------------------
+  • Sync toggle (_sync_fr + _sync_lbl): _reg_transp + hover transparente
+    hover: fg=_lighten(blue); leave: bg=bg2, fg=blue (sel) ou fg3 (não sel)
+  • Direction buttons (Editor→ e ←Ref): _reg_transp([fr, lbl], _tint(accent))
+    via _make_dir_btn — aplicado a ambos os botões
+  • Checkbutton "Inserir nas posições" (_ref_pos_cb): _reg_transp([cb, _hdr2])
+    bg original capturado via cget("bg")
+
+
+164. Painel de referência — Modo Transparente corrigido
+--------------------------------------------------
+  • _upd_radios: bloco enabled e disabled verificam _transp
+    - Transparente: bg=bg2, fg=_dir_col (sel) ou fg3 (não sel)
+  • _upd_pos_color: selectcolor=bg2 em transparente, fg=_lighten(accent) se checked
+  • _apply_transparent_mode: força actualização do _ref_pos_cb (selectcolor + activebackground)
+  • Sync toggle (_upd_sync): verifica _transp — bg2 em ambos os estados
+  • Direction buttons desactivados (sync off): bg=bg2 em transparente
+
+
+
+v1.9 · 2026-05-24
+──────────────────────────────────────────────────
+
+165. [NEW] Sistema de crashlogs — MAX_LOGS=20, ficheiros individuais
+--------------------------------------------------
+  • MAX_CRASH_LOGS aumentado de 5 para 20
+  • Ficheiros nomeados sempre com timestamp: crash_YYYY-MM-DD_HH-MM-SS.log
+  • Apaga o(s) mais antigo(s) automaticamente ao ultrapassar o limite
+  • Cabeçalho melhorado: Versão + Data formatada + separador visual
+  • Apenas ficheiros crash_*.log contados (compatível com futuros session_*.log)
+  • Pasta: Data/Logs/ (criada automaticamente se não existir)
+
+166. [NEW] Validação de CSV antes de carregar — ToDo #10
+--------------------------------------------------
+  • Função _validate_csv(path) — valida antes de qualquer operação CSV
+  • Verificações: ficheiro existe, não vazio, encoding detectável,
+    separador válido, colunas key/source/target presentes,
+    sem keys vazias nas primeiras 10 linhas
+  • Aplicada em: _i_run (Importar), _c_run (Comparar), _ed_open (Editor)
+  • Messagebox com descrição clara do problema em caso de erro
+  • Nova lang key: import.csv_invalid (PT + EN)
+
+167. [NEW] Editor — validação de erros antes de guardar CSV
+--------------------------------------------------
+  • _ed_check_errors(): verifica key vazia, key com separador, key com espaços+source vazio
+  • _ed_write_error_log(): grava csv_error_YYYY-MM-DD_HH-MM-SS.log em Data/Logs/
+  • Save bloqueado se houver erros — messagebox com lista de erros por linha
+  • Log gravado separado dos crashlogs (prefixo csv_error_)
+  • Novas lang keys: editor.save_error_title, editor.save_error_msg
+
+168. [UPD] Sistema de logs — reestruturação completa
+--------------------------------------------------
+  • Log centralizado via função global _log(tipo, titulo, corpo)
+  • Um ficheiro por dia por tipo — entradas appendadas (não sobrescreve)
+  • Estrutura de pastas:
+      Data/Logs/Erro/   erro_YYYY-MM-DD.log
+      Data/Logs/Aviso/  aviso_YYYY-MM-DD.log
+      Data/Logs/Info/   info_YYYY-MM-DD.log
+  • Limite: 50 ficheiros por pasta (apaga o mais antigo ao ultrapassar)
+  • _crash_handler actualizado → usa _log("erro", ...)
+  • _ed_write_error_log actualizado → usa _log("erro", ...)
+  • Cabeçalho do ficheiro só escrito na primeira entrada do dia
+  • Cada entrada tem timestamp HH:MM:SS + título + corpo indentado
+
+169. [UPD] Sistema de logs — pastas em inglês + entradas bilingues
+--------------------------------------------------
+  • Pastas: Error/, Warning/, Info/ (universal)
+  • Cada entrada tem bloco [EN] seguido de bloco [PT]
+  • Separador ──── entre entradas para legibilidade
+  • Cabeçalho do ficheiro: "Error Log / Log de Erro" (EN/PT)
+  • _log() aceita titulo_pt e corpo_pt opcionais (fallback para EN)
+
+
+170. [FIX] Sistema de update — tag parsing + restart batch
+--------------------------------------------------
+  • Tag parsing: regex v(\d+\.\d+) aceita LocresTools-v*.* e LocresTools.v*.*
+  • Batch de restart: adicionado check errorlevel após xcopy
+  • Falha no copy → regista erro em locrestools_upd_error.txt em vez de crash
+  • Goto :end garante cleanup mesmo se copy falhar
+
+
+171. [FIX] Update — restart após download corrigido para frozen e dev
+--------------------------------------------------
+  • Frozen (PyInstaller): usa sys.argv[0] em vez de sys.executable
+    → evita "Failed to load Python DLL" da pasta _MEI temp
+  • Dev mode: reinicia com "pythonw.exe" + caminho do script
+    → evita "não consegue localizar pythonw.exe" em Data/
+  • start_cmd construído conforme o modo antes do batch
+
+
+172. [FIX] Update restart — usar GetModuleFileNameW para path real do .exe
+--------------------------------------------------
+  • sys.argv[0] também aponta para a pasta temp _MEI no PyInstaller one-file
+  • Solução: ctypes.windll.kernel32.GetModuleFileNameW(None, buf, 32768)
+    devolve sempre o path do .exe original que o utilizador clicou
+  • Fallback para sys.argv[0] se ctypes falhar
+
+173. [FIX] Update — sem restart automático, utilizador reinicia manualmente
+--------------------------------------------------
+  • Removido o auto-restart que causava "Failed to import encodings module"
+  • Batch aplica o update (xcopy) em background após sys.exit()
+  • Messagebox informa o utilizador para reiniciar manualmente
+  • Nova lang key: settings.update_restart_msg (PT + EN)
+
+
+174. [FIX] Update — xcopy usa BASE em vez de app_dir
+--------------------------------------------------
+  • app_dir = dirname(exe) apontava para Data\ mas Lang\ e Themes\ estão em Source\
+  • target_dir = BASE (raiz do app) garante que Lang/, Themes/, Settings.ini são actualizados
+  • BASE em frozen = dirname(sys.executable); em dev = dirname(dirname(__file__))
+
+
+175. [FIX] Update — comparação de versões numérica + filtro de formato de tag
+--------------------------------------------------
+  • API muda de /releases/latest para /releases (lista completa)
+  • Filtra tags: só aceita LocresTools-v*.* ou LocresTools.v*.*
+  • Ignora drafts e pre-releases
+  • Comparação numérica: tuple(int) em vez de string — 1.9 > 1.8 correctamente
+  • Escolhe a versão mais recente que seja superior à actual
+  • Asset: só aceita ZIPs com nome que começa por LocresTools[.-]v
+
+
+176. [FIX] Update — _check_update reescrito limpo
+--------------------------------------------------
+  • fg=C[] estava fora do lambda (passado ao win.after em vez do config)
+  • check_btn.config dentro da thread sem win.after — agora usa _morph()
+  • Lambda closures corrigidos com argumentos default (t=_ts, f=_fg)
+  • check_btn reactivado (state=normal) após verificação sem update
+  • _do_check corre em thread com indentação consistente
+
+
+177. [FIX] Update — regex aceita tags sem prefixo (1.8, 1.7, etc.)
+--------------------------------------------------
+  • Tags do GitHub estavam no formato bare: '1.8', '1.7', '1.3', ...
+  • Regex anterior só aceitava: LocresTools-v*.* ou v*.*
+  • Novo regex progressivo: LocresTools[-.]v*.* → v*.* → ^\d+\.\d+$
+
+
+178. [FIX] Janela Definições — não redimensionável + largura reduzida
+--------------------------------------------------
+  • win.resizable(False, True) sobrescrevia o False,False anterior — corrigido
+  • _fit() agora define minsize e maxsize iguais → completamente bloqueado
+  • Largura reduzida: 480 → 420px
+  • Altura calculada automaticamente pelo conteúdo e depois bloqueada
+
+179. [NEW] Update — labels Versão disponível / Versão instalada
+--------------------------------------------------
+  • Versão disponível em cima, Versão instalada em baixo
+  • avail_lbl mostra sempre a versão mais recente do GitHub após verificar
+  • Tags no formato bare (1.8, 1.7, ...) agora reconhecidos pelo regex
+  • Regex progressivo: LocresTools[-.]v*.* → v*.* → ^\d+\.\d+$
+
+180. [FIX] Janela Definições — window_title sem ícone ⚙
+--------------------------------------------------
+  • ⚙ removido do window_title em lang_pt.ini e lang_en.ini
+  • Ícone já adicionado programaticamente via app.settings_btn
+
+
+v2.0 · 2026-05-24
+──────────────────────────────────────────────────
+
+181. [FIX] Style 2/Transparente — crash `icons_only` + bloco de ícones
+--------------------------------------------------
+  • Corrigido o caminho do Modo Transparente para usar o estado correcto do Style 2 sem NameError
+  • Corrigida indentação no loop de `_apply_icon_mode` (bloco `if widget.winfo_exists()`)
+  • Validação de sintaxe executada com sucesso: `python -m py_compile Data\locres_csv_importer.py`
+
+182. [UPD] Definições — radiobuttons de estilo em coluna
+--------------------------------------------------
+  • Em "Aparência", os radiobuttons passaram de horizontal para vertical
+  • `Style 2` fica agora imediatamente abaixo de `Style 1`
+  • Layout ajustado no frame `_s_fr` com `pack(anchor="w")`
+
+183. [UPD] Definições — frame Actualizações com labels trocados
+--------------------------------------------------
+  • No frame "Actualizações", `Versão instalada` passou para a linha de cima
+  • `Versão disponível` passou para a linha de baixo
+  • Mantida a lógica de preenchimento de `avail_lbl` durante `_check_update()`
+
+184. [FIX] Header — botão Info preserva modo transparente ao fechar Definições
+--------------------------------------------------
+  • Causa: `_set_info_btn_enabled(True)` forçava `_tint(C["blue"])` ao reactivar o botão Info
+  • Em `Style 2` com `no_btn_bg=true`, esse comportamento criava fundo colorido temporário
+  • Correcção: `_set_info_btn_enabled` agora respeita estado transparente (`_ICONS_ONLY` + `no_btn_bg`)
+  • Resultado: ao fechar Definições, o botão Info mantém `bg=C["bg2"]` sem artefacto visual
+
+185. [UPD] grupoimportar — tamanhos de ícone em Style 2 ajustados
+--------------------------------------------------
+  • `Gerar LOCRES` (import.run_btn): `icon_size` alterado de 48 para 32
+  • `Exportar CSV` (import.export_csv_btn): `icon_size` alterado de 32 para 24
+  • Alteração aplicada apenas ao grupoimportar (`itool`) via `_reg(...)`
+
+186. [UPD] Style 2 — regra de tamanho dos botões alinhada com Style 1
+--------------------------------------------------
+  • Em Style 2, `grupoimportar`, `grupocomparar` e `grupomerge` passaram a usar o mesmo packing do Style 1
+  • Removidas diferenças específicas de Style 2 (`pady=20`, `fill="x"`, `expand=False`) nos tool groups
+  • `_apply_transparent_mode()` actualizado para aplicar uma regra única de layout dos botões
+  • Resultado: alternar entre Style 1/2 já não altera o tamanho base dos botões desses grupos
+
+187. [UPD] grupocomparar e grupomerge — icon_size reduzido para 24 em Style 2
+--------------------------------------------------
+  • `grupocomparar`: `compare.run_btn` e `compare.export_btn` alterados de `icon_size=32` para `24`
+  • `grupomerge`: `merge.run_btn` e `merge.save_btn` alterados de `icon_size=32` para `24`
+  • `grupoimportar` não foi alterado nesta tarefa (mantém `32`/`24`)
+
+188. [UPD] Editor (Style 2) — ocultar Reordenar fixo e divider à esquerda
+--------------------------------------------------
+  • No `Style 2`, o botão fixo `editor.reorder_ref_btn` da toolbar 1 passa a ficar oculto
+  • O divider imediatamente à esquerda desse botão também fica oculto no `Style 2`
+  • Em `Style 1`, ambos voltam automaticamente (`pack`) quando o modo normal é reativado
+  • Mantém-se o botão extra de `Reordenar` no lado direito em `Style 2` (sem duplicação)
+
+189. [UPD] Grupos — fonte de botões em Style 1 subida para 12 (sem afectar Style 2)
+--------------------------------------------------
+  • `grupoimportar`, `grupocomparar` e `grupomerge`: botões de acção mudados para `fsize=12`
+  • `_reg(..., orig_size=12)` aplicado nesses botões para restaurar fonte 12 ao voltar de Style 2 para Style 1
+  • Style 2 mantém comportamento por `icon_size` (sem alterações aos tamanhos de ícone)
+
+190. [UPD] Regras de manutenção — steps.md passa para 100 entradas + demarcação de versão
+--------------------------------------------------
+  • Limite do `steps.md` alterado para 100 entradas (em vez de 10)
+  • Nova rotação: ao adicionar a 101ª entrada, remover a mais antiga
+  • Mudanças de versão passam a exigir cabeçalho de demarcação no próprio histórico do `steps.md`
+  • `AGENTS.md` alinhado com as novas regras para evitar conflitos de instrução
+
+191. [UPD] Settings — botão Sair com texto na mesma cor do label "Estilo"
+--------------------------------------------------
+  • No footer da janela de Definições, `settings.exit_btn` passou de `fg=C["red"]` para `fg=C["fg2"]`
+  • Cor do texto do botão `Sair` agora coincide com a cor do label `settings.icons_only_label`
+  • Alteração visual apenas na tipografia; comportamento e ação do botão mantidos
+
+192. [UPD] Editor — botão `(ícone) Substituir` em Style 1 e Style 2
+--------------------------------------------------
+  • Style 1 (toolbar 2): adicionado `editor.replace_btn` imediatamente após `editor.search_btn`
+  • Style 2 (toolbar 1): adicionado divider após `editor.search_btn` e, em seguida, `editor.replace_btn`
+  • Cor do novo botão definida para `C["orange"]`, igual ao `editor.reset_row_tbar` (Desfazer)
+  • Botão registado com `_reg(...)` e `_reg_transp_btn(...)`, respeitando regras de ícones e Modo Botão Transparente
+  • Novas lang keys adicionadas (sem sobrescrever existentes): `editor.replace_btn` em `lang_pt.ini` e `lang_en.ini`
+
+193. [NEW] Editor — diálogo de Substituir + ordem do divider no Style 2
+--------------------------------------------------
+  • Style 2 (toolbar 1): divider movido para depois de `editor.replace_btn` (ordem final: Search → Replace → divider)
+  • `editor.replace_btn` passou a abrir o novo diálogo `_ed_open_replace` (deixou de abrir `_ed_open_search`)
+  • Diálogo de Substituir criado com a mesma temática do diálogo de Procurar (cores, tipografia, topmost/transient, barra superior)
+  • Campos/ações típicas implementadas: Find what, Replace with, Find next, Replace next, Replace all, Clear, Close
+  • Match options suportadas no replace: case-sensitive, whole-word e entire-cell
+  • Substituições aplicadas apenas às colunas editáveis (`source` e `target`) e com atualização de tags/estado de modificadas
+  • Novas keys de tradução adicionadas (PT/EN): `replace_title`, `replace_find_label`, `replace_with_label`, `replace_find_next`, `replace_next`, `replace_all`, `replace_clear`, `replace_none`, `replace_done`
+
+194. [UPD] Editor — Search/Replace desativados sem CSV carregado
+--------------------------------------------------
+  • `editor.search_btn` e `editor.replace_btn` passam a ficar `state=disabled` quando o editor não tem linhas carregadas
+  • Novo helper `_ed_set_find_replace_enabled(enabled)` centraliza a regra para os dois botões
+  • `_ed_setup_toolbar_extras()` aplica o estado após recriar os botões (cobre alternância Style 1/Style 2)
+  • `_ed_pop_all()` reaplica o estado após repopular/limpar tabela (cobre abrir CSV e alterações de conteúdo)
+  • Resultado: os botões só ficam ativos quando existe CSV carregado na tabela do Editor
+
+195. [UPD] Settings — botão Verificar actualizações centrado horizontalmente
+--------------------------------------------------
+  • No frame da secção de Actualizações (`s3`), o `check_btn` deixou de usar `sticky="w"`
+  • `check_btn.grid(...)` passou a `columnspan=2` para ocupar as duas colunas da secção
+  • Resultado visual: botão `settings.update_btn` centrado horizontalmente no painel
+
+196. [UPD] Settings/Themes — cores dos botões Aplicar e Sair externalizadas para temas
+--------------------------------------------------
+  • Em Definições, o botão `Aplicar` passou a usar a mesma cor de texto do botão `Sair`
+  • Footer de Definições deixou de usar cores hardcoded e passou a ler do tema:
+    `settings_btn_fg`, `settings_apply_bg`, `settings_apply_hover_bg`, `settings_apply_click_bg`,
+    `settings_exit_bg`, `settings_exit_hover_bg`, `settings_exit_click_bg`
+  • `load_theme()` e fallback interno foram atualizados para suportar as novas chaves
+  • Botões usam agora as cores de `background / mouseover / click` definidas no tema
+  • Entradas das novas chaves foram adicionadas a todos os ficheiros `.ini` da pasta `Themes`
+
+197. [FIX] Arranque — parser de temas ajustado para UTF-8 com BOM
+--------------------------------------------------
+  • Causa do bloqueio ao abrir: `configparser.MissingSectionHeaderError` em temas com BOM (`\ufeff`) na 1ª linha
+  • `load_themes()` e `load_theme()` passaram de `encoding="utf-8"` para `encoding="utf-8-sig"`
+  • Resultado: temas `.ini` são lidos corretamente com ou sem BOM, evitando crash no startup
+
+198. [NEW] Editor — clonarX: botão ✕ no card 1 (CSV carregado)
+--------------------------------------------------
+  • Botão ✕ (clonarX) adicionado ao card 1, mesma posição e estilo dos cards 2 e 3
+  • Acção sem confirmação: descarrega CSV → limpa _ed_path_var, _ed_path,
+    _ed_rows, _ed_original → repopula tabela vazia → desactiva Procurar/Substituir
+  • Registado com _reg_transp_btn (respeita Modo Transparente e Style 2)
+  • Botão Abrir: padx ajustado de (0,8) para (0,4) para caber o ✕
+
+199. [NEW] Merge — clonarX nos dois frames (section_a e section_b)
+--------------------------------------------------
+  • Botão ✕ adicionado em file_card_m — aplicado automaticamente a ambos os cards
+  • Acção: limpa o entry do path (vm_a ou vm_b) + limpa a tabela merge + _m_rows
+  • padx do botão Abrir ajustado de (0,8) para (0,4) para caber o ✕
+  • _reg_transp_btn aplicado (respeita Modo Transparente e Style 2)
+
+200. [NEW] Comparar — clonarX nos dois frames (CSV A e CSV B)
+--------------------------------------------------
+  • Botão ✕ adicionado no loop dos cards CSV A e CSV B da aba Comparar
+  • Acção: limpa o entry do path (vc_a / vc_b) + limpa todas as entradas de self.ctree
+  • hasattr + winfo_exists() garante segurança se ctree ainda não existir
+  • _reg_transp_btn aplicado (respeita Modo Transparente e Style 2)
+  • pack side="left", padx=(4,0) — alinhado com os outros botões do _r frame
+
+201. [NEW] Importar — clonarX nos 3 frames (LOCRES, CSV, Saída)
+--------------------------------------------------
+  • Botão ✕ adicionado em file_card() — aplicado automaticamente aos 3 cards
+  • Frame 1 (LOCRES): limpa vi_locres + limpa _i_locres_tree (tabela de visualização)
+  • Frame 2 (CSV): limpa vi_csv (só o entry — sem tabela associada)
+  • Frame 3 (Saída): limpa vi_out (só o entry — é um path de destino)
+  • padx do botão Abrir ajustado de (0,8) para (0,4); ✕ em column=4, padx=(0,8)
+
+202. [UPD] Editor — confirmação de que clonarX usa função específica por card
+--------------------------------------------------
+  • Card 1 → _ed_clear_csv(): limpa _ed_rows e _ed_original (entradas do CSV principal)
+  • Card 2 → _ed_clear_cmp(): limpa só _ed_cmp_added_keys (entradas do CSV comparação)
+  • Card 3 → _clear_ref(): limpa o painel de referência
+  • Cada ✕ elimina apenas as entradas do seu próprio ficheiro, não a tabela toda
+
+203. [FIX] Editor — clonarX Card 1 mantém entradas do CSV de comparação
+--------------------------------------------------
+  • Antes: _ed_clear_csv limpava _ed_rows inteiro, apagando entradas do Card 2
+  • Agora: se _ed_cmp_added_keys não estiver vazio, mantém só essas entradas em _ed_rows
+  • Se não há CSV de comparação aberto: limpa tudo (comportamento anterior)
+  • Cada ✕ elimina apenas as entradas do seu próprio ficheiro
+
+204. [UPD] Code review — limpeza geral
+--------------------------------------------------
+  • 5x `import traceback` inline substituídos por `_tb` (já importado no topo)
+  • 2x `except:` bare → `except Exception:` (linhas 642, 904)
+  • `_ed_original` removido do _ed_clear_csv (variável nunca lida além da definição)
+  • clonarX Card 1 revertido para limpar tudo (mais simples, evita inconsistências)
+  • Regra de demarcação de versão no steps.md adicionada ao PROJECT_KNOWLEDGE.md
+
+205. [UPD] Editor — estado inteligente dos botões Desfazer/Desfazer tudo/Guardar como
+--------------------------------------------------
+  • Nova função _ed_update_btn_states() centraliza o estado dos 3 botões
+  • Desfazer (reset_row_tbar): activo só se linha seleccionada foi modificada
+  • Desfazer tudo (reset_all_btn): activo só se há pelo menos uma modificação
+  • Guardar como (save_as_btn): activo se há CSV carregado OU CSV de comparação
+  • Chamada em: _ed_pop_all, _ed_on_select, _ed_reset_row, _ed_reset_all, _ed_write
+  • Botões inicializados como disabled no arranque da toolbar
+
+206. [UPD] Editor — estado inteligente expandido para mais botões
+--------------------------------------------------
+  • Guardar como: activo só com CSV carregado (card 1), não com comparação
+  • Exportar modificadas: activo só quando há pelo menos uma modificação
+  • Exportar seleccionadas: activo quando há pelo menos uma linha seleccionada
+  • Reordenar por referência: activo só quando CSV de referência está carregado
+  • _ed_update_btn_states chamado após: load ref, clear ref, selecção, pop_all, reset, write
+
+207. [UPD] Editor — Reordenar por referência desactivado até ref carregada
+--------------------------------------------------
+  • Botão _br criado com state="disabled" em _ed_setup_toolbar_extras
+  • Activa após _ref_pop_all() via after(100, _ed_update_btn_states)
+  • Desactiva ao clicar clonarX do card 3 via _clear_ref → after(50, _ed_update_btn_states)
+  • Duplicado removido da toolbar principal — referência aponta para _br original
+
+208. [FIX] Comparar — radiobuttons de filtro não funcionavam
+--------------------------------------------------
+  • _c_filter só filtrava por texto de pesquisa (vc_search), ignorava vc_mode
+  • Adicionado filtro por vc_mode com mapeamento:
+      missing_in_b → tag_only_a · missing_in_a → tag_only_b · different → tag_diff
+  • Radiobuttons passam cmd=self._c_filter para chamar filtro ao clicar
+  • Filtro combina vc_mode E vc_search em simultâneo
+
+209. [FIX] Comparar — Exportar respeita filtro dos radiobuttons
+--------------------------------------------------
+  • _c_export exportava sempre _cmp_data completo, ignorando vc_mode e vc_search
+  • Agora aplica o mesmo filtro de _c_filter antes de exportar
+  • Exporta apenas as entradas visíveis conforme radiobutton + pesquisa activos
+
+210. [FIX] Editor — _validate_csv aplicada ao abrir CSV (card 1)
+--------------------------------------------------
+  • _ed_open() agora chama _validate_csv(path) antes de carregar
+  • CSV inválido → messagebox com descrição do erro, sem crash silencioso
+  • Consistente com _i_run e _c_run que já validavam
+
+211. [UPD] Comparar — filtro extraído para _c_get_filtered()
+--------------------------------------------------
+  • Lógica de filtro (vc_mode + vc_search) centralizada em _c_get_filtered()
+  • _c_filter() e _c_export() chamam _c_get_filtered() em vez de duplicar o código
+  • Qualquer alteração futura ao filtro só precisa de ser feita num sítio
+
+212. [UPD] Comparar — radiobuttons de filtro desactivados até haver comparação
+--------------------------------------------------
+  • Radiobuttons inicializados como disabled ao arrancar e ao abrir a aba
+  • "Tudo" (all) seleccionado por default (visível mesmo disabled)
+  • _c_set_filter_enabled(True) chamado após _c_run bem sucedido
+  • Reset a "Tudo" ao fazer nova comparação
+  • _c_filter_radios guarda referências (fr_w, lbl_w, col) para cada radiobutton
+
+213. [NEW] Importar/LOCRES saída — ordem do CSV traduzido
+--------------------------------------------------
+  • import_csv_into_locres: após processar entradas, reconstrói LocresFile pela ordem do CSV
+    Entries do CSV primeiro (na ordem do CSV) → entries extra do LOCRES no fim
+  • _i_apply_csv_order: reordena a tabela da aba Importar pela ordem do CSV se houver CSV carregado
+    Usa tree.move() para reposicionar os iids conforme csv_keys
+  • Entries que existem no LOCRES mas não no CSV mantêm-se no fim (não se perdem)
+
+214. [FIX] Importar — botão "Abrir CSV" desactivado até LOCRES carregado
+--------------------------------------------------
+  • _i_btn_csv iniciado como disabled ao criar o card 2
+  • _on_locres_change() activa/desactiva _i_btn_csv conforme vi_locres
+  • Substituiu o trace directo de vi_locres por _on_locres_change
+
+215. [FIX] Importar — tabela reordena ao carregar CSV (não só ao carregar LOCRES)
+--------------------------------------------------
+  • _i_apply_csv_order() chamado no início de _i_update_csv_overlay
+  • Garante que ao mudar o CSV a tabela reordena imediatamente pela ordem do CSV
+
+216. [FIX] _validate_csv aplicada em _i_run e _c_run
+--------------------------------------------------
+  • _i_run: valida CSV (card 2) antes de gerar LOCRES
+  • _c_run: valida CSV A e CSV B antes de comparar
+  • _m_run: só usa LOCRESs — sem CSV a validar
+  • Mensagem de erro clara em vez de crash silencioso
+
+217. [UPD] Update checker — import re as _re removido (L1543)
+--------------------------------------------------
+  • import urllib.request as _ur2, json as _js, re as _re → removido re as _re
+  • Substituições _re.search/_re.match → re.search/re.match (já importado no topo)
+
+218. [NEW] _validate_locres — validação de ficheiros LOCRES (ToDo #11)
+--------------------------------------------------
+  • _validate_locres(path) → (True,"") ou (False,"msg") antes de qualquer operação
+  • Aplicada em: _i_run (LOCRES origem), _m_run (LOCRES A+B), _m_save (LOCRES base)
+  • _i_refresh_locres: except Exception → regista no _log("erro",...)
+  • Em caso de erro: messagebox descritivo + entrada no log Error/
+
+219. [NEW] Log de sessão por arranque — _slog / _session_log_init (ToDo #12)
+--------------------------------------------------
+  • _session_log_init() chamado no __init__ da App
+  • Cria Data/Logs/Info/session_YYYY-MM-DD_HH-MM-SS.log · máx. 10 ficheiros
+  • _slog(operation, path, result, detail) regista cada operação
+  • Operações registadas: LOAD LOCRES, LOAD CSV, SAVE LOCRES, SAVE CSV,
+    COMPARE, MERGE ANALYSE, MERGE SAVE
+  • Formato: [HH:MM:SS] OPERAÇÃO       | ficheiro.ext | resultado
+
+220. [UPD] Importar — reordenação e highlight de entradas novas
+--------------------------------------------------
+  • _i_apply_csv_order: detach/reattach em vez de tree.move() × 32885 — muito mais rápido
+  • _i_new_key_to_iid: mapa key→iid para entradas novas (intercaladas na posição do CSV)
+  • final_order = ordered (CSV) + remaining (extra do LOCRES no fim)
+  • Tag translated_sel: fundo laranja sólido quando a entrada nova está seleccionada
+  • _i_on_locres_select: percorre todos os items com tag translated/translated_sel
+    em vez de só _i_new_iids (que pode não estar actualizado no momento do evento)
+
+221. [UPD] Editor — toolbar 1 movida para dentro do card "CSV Carregado" (frame 4)
+--------------------------------------------------
+  • Grupo de barras (toolbar + status) criado dentro de etbl, entre header e tabela
+  • tbr definido antes dos botões; ordem de criação corrigida
+  • Label de status movido para o lado direito da barra de status
+  • Search bar mantida dentro do mesmo grupo de barras
+
+222. [NEW] Cores das tabelas controladas pelo tema — 10 chaves tbl_*
+--------------------------------------------------
+  • tbl_bg, tbl_fg, tbl_hdr_bg, tbl_hdr_fg, tbl_alt_row, tbl_sel_bg, tbl_sel_fg,
+    tbl_ref_sel_bg, tbl_ref_sel_fg, tbl_cmp_sel_bg, tbl_cmp_sel_fg
+  • Adicionadas ao C.update() em load_theme com fallbacks automáticos (bg2/fg/bg3/accent/etc.)
+  • Todos os estilos Treeview (LT, ED, IL, CMP, REF) usam C["tbl_*"]
+  • Novo estilo CMP.Treeview dedicado à aba Comparar (selecção azul)
+  • 33 ficheiros de tema actualizados: tbl_cmp_sel_bg/fg adicionados (blend 25%/15% da
+    cor blue com bg2) + correcção de mojibake nos comentários
+
+223. [NEW] Janela "Opções de Lista" — configuração por tabela
+--------------------------------------------------
+  • Menu de contexto (clique direito) em todas as 5 tabelas: Editor, Comparar,
+    Importar, Referência, Merge → "Opções de Lista..."
+  • Menu só aparece se a tabela tiver dados (tree.get_children() não vazio)
+  • Janela Toplevel modal (grab_set), topmost, ícone igual à app, centrada na
+    janela principal, tamanho ajustado ao conteúdo (winfo_reqwidth/reqheight)
+  • ttk.Notebook com 4 tabs: Linhas, Cabeçalhos, Colunas, Outros
+    - Linhas: família/tamanho/negrito/itálico/sublinhado de fonte, altura das linhas
+    - Cabeçalhos: família/tamanho/negrito/itálico de fonte
+    - Colunas: largura (px), alinhamento (⇐⇔⇒), visível (checkbox) por coluna
+    - Outros: cursor ao passar o rato
+  • Botões Aplicar/Repor/Fechar — Aplicar e Repor NÃO fecham a janela
+  • Configs guardadas em Settings.ini: [table_editor], [table_compare],
+    [table_import], [table_ref], [table_merge]
+  • _apply_list_options(table_id, opts=None): aplica directo (opts) ou lê do ini
+  • _apply_all_list_options(): chamado 300ms após _rebuild — aplica todas as
+    secções table_* guardadas a todas as tabelas no arranque/troca de tema
+  • save_settings() corrigido: lê o ini existente antes de escrever [app] —
+    deixou de apagar as secções table_* (bug crítico de persistência)
+
+224. [FIX] Comparar — botão ✕ (limpar) com altura igual aos outros botões
+--------------------------------------------------
+  • Adicionado fill="y" ao pack() do botão ✕ na aba Comparar
+
+225. [FIX] Editor — "Localizar" (Ctrl+F) não encontrava texto existente
+--------------------------------------------------
+  • _search_matches: bug crítico — ramo if/elif sem else; com checkboxes
+    "Maiúsculas"/"Palavra completa" desligadas, `hit` nunca era definida →
+    UnboundLocalError silencioso → busca falhava sempre
+  • _ed_next_match_iid: procurava só em etree.get_children() (linhas visíveis,
+    afectadas pelo filtro) → agora procura em _ed_all_iids (todas as linhas)
+  • _ed_find_next: reanexa (reattach) a linha encontrada se estiver oculta
+    pelo filtro antes de a seleccionar/focar
+
+226. [CLEANUP] import_csv_into_locres — removido bloco de debug temporário
+--------------------------------------------------
+  • Removidas as comparações de diagnóstico "LOCRES L770-776 vs CSV L770-776"
+    e "Primeira divergência" usadas para validar a reordenação por CSV
+  • Log volta a ir directo de "Actualizadas/Inseridas" para "A escrever"
+
+227. [UPD] Janela "Info" — procedimento "retirar barra" aplicado
+--------------------------------------------------
+  • overrideredirect(True) — remove barra de título nativa do Windows
+  • Drag pelo cabeçalho "ℹ Info" e pelo banner da app
+  • Janela auto-dimensionada ao conteúdo real (winfo_reqwidth/reqheight)
+  • Centrada na janela principal
+
+228. [UPD] Janela "Definições" — procedimento "retirar barra" aplicado
+--------------------------------------------------
+  • overrideredirect(True) — remove barra de título nativa do Windows
+  • Drag pelo ícone 🛠, pelo label do título e pelo frame do cabeçalho
+  • lift() + focus_force() 20ms após abertura — corrige perda de foco
+    após successivas aberturas/fechos com overrideredirect
+
+229. [FIX] Subtítulo da app corrigido
+--------------------------------------------------
+  • info_subtitle em lang_pt.ini e lang_en.ini:
+    "CSV Translation Tool for UE4" → "LOCRES Translation Tool for UE4"
+
+230. [CLEANUP] Removidas menções a "Icarus" da app pública
+--------------------------------------------------
+  • Comentário do header do .py: "Icarus UE4" removido
+  • Janela Info: linha "Plataforma: Icarus UE4" removida
+  • lang_pt/en.ini: chave info_platform removida
+  • README.md: descrição generalizada para "Unreal Engine 4"
