@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediaForge</title>
+<style>
+:root{
+  --bg:#0d1016;--surface:#151a22;--surface-2:#1b222d;--surface-3:#222b38;
+  --line:#2c3645;--line-strong:#3a475a;--text:#f2f5f9;--muted:#9da9b9;
+  --primary:#55c2a3;--primary-hover:#68d0b2;--primary-text:#07130f;
+  --danger:#f07f78;--focus:#86d9c1;--radius:14px;--radius-sm:9px;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;
+  --font:"Segoe UI Variable","Segoe UI",sans-serif;--mono:"Cascadia Code",Consolas,monospace;
+}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font)}
+body{min-width:280px}.shell{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:var(--space-5) clamp(18px,4vw,48px);border-bottom:1px solid var(--line);background:rgba(13,16,22,.92)}
+.brand{display:flex;align-items:center;gap:14px}.mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--primary);color:var(--primary-text)}
+.mark svg{width:23px;height:23px}.brand h1{font-size:20px;margin:0;letter-spacing:-.02em}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.version{font:11px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+main{display:grid;gap:var(--space-5);padding:clamp(18px,4vw,48px);align-content:start}.hero{max-width:720px}.eyebrow{color:var(--primary);font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}.hero h2{font-size:clamp(32px,5vw,52px);line-height:1.02;letter-spacing:-.045em;margin:10px 0 12px;max-width:18ch}.hero p{color:var(--muted);font-size:15px;line-height:1.6;margin:0;max-width:64ch}
+.workspace{display:grid;gap:var(--space-5)}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-5)}
+.panel h3{font-size:15px;margin:0 0 var(--space-4)}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface-2);padding:5px;border-radius:var(--radius-sm);margin-bottom:var(--space-5)}
+.tab{appearance:none;border:0;background:transparent;color:var(--muted);padding:11px 14px;border-radius:7px;font:600 13px var(--font);cursor:pointer}.tab:hover{color:var(--text);background:var(--surface-3)}.tab[aria-selected="true"]{background:var(--surface-3);color:var(--text)}.tab:focus-visible,.button:focus-visible,.choice:focus-visible,.field:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.field-group{margin-bottom:var(--space-4)}label,.label{display:block;color:var(--muted);font-size:12px;font-weight:600;margin:0 0 8px}.field-row{display:flex;gap:var(--space-2)}.field{width:100%;border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:var(--radius-sm);padding:13px 14px;font:13px var(--font);transition:border-color .15s,background .15s}.field:hover{border-color:var(--line-strong)}.field::placeholder{color:#6f7b8c}.field[readonly]{font-family:var(--mono);font-size:12px}
+.button{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:var(--radius-sm);padding:12px 16px;font:600 13px var(--font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}.button svg{width:17px;height:17px}.button:hover{background:var(--surface-3);border-color:var(--line-strong)}.button:active{transform:translateY(1px)}.button:disabled{opacity:.42;cursor:not-allowed;transform:none}.button.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-text)}.button.primary:hover{background:var(--primary-hover)}.button.danger{color:var(--danger)}
+.option-grid{display:grid;grid-template-columns:1fr;gap:var(--space-4)}.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);border-radius:999px;padding:9px 13px;font:600 12px var(--font);cursor:pointer}.choice:hover{color:var(--text);border-color:var(--line-strong)}.choice[aria-pressed="true"]{background:rgba(85,194,163,.14);color:#8fe0c8;border-color:rgba(85,194,163,.55)}
+.actions{display:flex;gap:var(--space-2);margin-top:var(--space-5);flex-wrap:wrap}.actions .primary{min-width:180px}
+.status-panel{display:flex;flex-direction:column;min-height:270px}.status-top{display:flex;justify-content:space-between;gap:16px;align-items:start}.state{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--primary)}.status-title{font-size:18px;margin:8px 0 5px;overflow-wrap:anywhere}.status-message{color:var(--muted);font-size:13px;line-height:1.5}.progress{height:9px;background:var(--surface-3);border-radius:999px;overflow:hidden;margin:var(--space-5) 0 12px}.progress-bar{height:100%;width:0;background:var(--primary);border-radius:inherit;transition:width .25s ease}.metrics{display:flex;gap:20px;color:var(--muted);font:12px var(--mono)}.error{display:none;margin-top:var(--space-4);border:1px solid rgba(240,127,120,.45);background:rgba(240,127,120,.08);border-radius:var(--radius-sm);padding:12px;color:#ffaaa5;font-size:12px;line-height:1.5}.status-actions{margin-top:auto;padding-top:var(--space-5);display:flex;gap:8px;flex-wrap:wrap}.legal{color:#778395;font-size:11px;line-height:1.5;margin:var(--space-4) 0 0}
+footer{display:flex;justify-content:space-between;gap:12px;padding:16px clamp(18px,4vw,48px);border-top:1px solid var(--line);color:#788496;font-size:11px}.hidden{display:none!important}
+@media (min-width:760px){
+  header{padding:16px 32px}
+  main{padding:22px 32px;gap:20px}
+  .hero h2{font-size:34px;line-height:1.08;margin:5px 0 7px;max-width:none}
+  .hero p{font-size:13px;line-height:1.4;max-width:none}
+  .workspace{grid-template-columns:minmax(0,1.35fr) minmax(320px,.65fr);gap:20px}
+  .option-grid{grid-template-columns:1fr 1fr}
+  .panel{padding:20px}
+  .tabs{margin-bottom:16px}
+  .field-group{margin-bottom:12px}
+  .actions{margin-top:16px}
+  .legal{margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg></div><div><h1>MediaForge</h1><p>Transferir e converter multimédia</p></div></div>
+  <span class="version" id="version">v1.0.0</span>
+</header>
+<main>
+  <section class="hero"><div class="eyebrow">Ferramenta multimédia</div><h2>Do endereço ou do disco para o formato certo.</h2><p>Transfere vídeos suportados pelo yt-dlp ou converte ficheiros locais. Escolhe áudio ou vídeo, define o formato e guarda onde quiseres.</p></section>
+  <section class="workspace">
+    <div class="panel">
+      <div class="tabs" role="tablist" aria-label="Origem">
+        <button class="tab" id="tab-url" role="tab" aria-selected="true">Endereço de vídeo</button>
+        <button class="tab" id="tab-file" role="tab" aria-selected="false">Ficheiro local</button>
+      </div>
+      <div class="field-group" id="url-box"><label for="url">Endereço do YouTube ou de outro site compatível</label><input class="field" id="url" type="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"></div>
+      <div class="field-group hidden" id="file-box"><span class="label">Vídeo ou áudio para converter</span><div class="field-row"><input class="field" id="source-file" readonly placeholder="Nenhum ficheiro selecionado"><button class="button" id="choose-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/></svg>Escolher</button></div></div>
+      <div class="field-group"><span class="label">Pasta de destino</span><div class="field-row"><input class="field" id="output" readonly><button class="button" id="choose-output"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/></svg>Mudar</button></div></div>
+      <div class="option-grid">
+        <div><span class="label">Tipo de saída</span><div class="choices" id="media-choices"><button class="choice" data-value="audio" aria-pressed="true">Áudio</button><button class="choice" data-value="video" aria-pressed="false">Vídeo</button></div></div>
+        <div><span class="label">Formato</span><div class="choices" id="format-choices"></div></div>
+        <div><span class="label">Qualidade</span><div class="choices" id="quality-choices"></div></div>
+      </div>
+      <div class="actions"><button class="button primary" id="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg><span id="start-label">Transferir áudio</span></button></div>
+      <p class="legal">Utiliza apenas conteúdos que tenhas autorização para transferir ou converter. A disponibilidade depende do site de origem.</p>
+    </div>
+    <aside class="panel status-panel" aria-live="polite">
+      <div class="status-top"><div><div class="state" id="state">Pronto</div><h3 class="status-title" id="title">À espera de uma tarefa</h3><div class="status-message" id="message">Escolhe a origem e o formato para começar.</div></div><span class="version" id="percent">0%</span></div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" id="progress-bar"></div></div>
+      <div class="metrics"><span id="speed"></span><span id="eta"></span></div>
+      <div class="error" id="error"></div>
+      <div class="status-actions"><button class="button danger" id="cancel" disabled>Cancelar</button><button class="button" id="open-output">Abrir pasta</button></div>
+    </aside>
+  </section>
+</main>
+</div>
+<script>
+const API='http://127.0.0.1:__API_PORT__';
+const state={mode:'url',media_type:'audio',format:'mp3',quality:'320'};
+const formats={audio:['mp3','m4a','wav','flac','opus'],video:['mp4','mkv','webm','mov']};
+const qualities={audio:[['320','320 kbps'],['256','256 kbps'],['192','192 kbps'],['128','128 kbps']],video:[['best','Melhor'],['2160','2160p'],['1440','1440p'],['1080','1080p'],['720','720p'],['480','480p']]};
+const $=id=>document.getElementById(id);
+function bindChoices(container,values,current,onChange){container.innerHTML='';values.forEach(item=>{const value=Array.isArray(item)?item[0]:item,label=Array.isArray(item)?item[1]:item.toUpperCase();const b=document.createElement('button');b.className='choice';b.textContent=label;b.dataset.value=value;b.setAttribute('aria-pressed',String(value===current));b.onclick=()=>{container.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');onChange(value)};container.appendChild(b)})}
+function refreshOptions(){if(!formats[state.media_type].includes(state.format))state.format=formats[state.media_type][0];state.quality=state.media_type==='audio'?'320':'best';bindChoices($('format-choices'),formats[state.media_type],state.format,v=>state.format=v);bindChoices($('quality-choices'),qualities[state.media_type],state.quality,v=>state.quality=v);updateStartLabel()}
+function updateStartLabel(){const action=state.mode==='url'?'Transferir':'Converter';$('start-label').textContent=`${action} ${state.media_type}`}
+function setMode(mode){state.mode=mode;$('tab-url').setAttribute('aria-selected',String(mode==='url'));$('tab-file').setAttribute('aria-selected',String(mode==='file'));$('url-box').classList.toggle('hidden',mode!=='url');$('file-box').classList.toggle('hidden',mode!=='file');updateStartLabel()}
+$('tab-url').onclick=()=>setMode('url');$('tab-file').onclick=()=>setMode('file');
+bindChoices($('media-choices'),[['audio','Áudio'],['video','Vídeo']],state.media_type,v=>{state.media_type=v;refreshOptions()});refreshOptions();
+async function py(name,...args){if(!window.pywebview?.api)throw new Error('A ligação à aplicação ainda não está pronta.');return window.pywebview.api[name](...args)}
+$('choose-output').onclick=async()=>{const p=await py('choose_output');if(p)$('output').value=p};
+$('choose-file').onclick=async()=>{const p=await py('choose_file');if(p)$('source-file').value=p};
+$('open-output').onclick=()=>py('open_output');$('cancel').onclick=()=>py('cancel');
+$('start').onclick=async()=>{const source=state.mode==='url'?$('url').value:$('source-file').value;const result=await py('start',{...state,source,output_dir:$('output').value});if(!result.ok){$('error').textContent=result.error;$('error').style.display='block'}};
+function render(s){const names={idle:'Pronto',working:'Em curso',done:'Concluído',error:'Erro',cancelled:'Cancelado'};$('state').textContent=names[s.state]||s.state;$('title').textContent=s.title|| (s.state==='working'?'A processar':'À espera de uma tarefa');$('message').textContent=s.message||'';const p=Math.max(0,Math.min(100,Number(s.progress)||0));$('progress-bar').style.width=p+'%';$('percent').textContent=Math.round(p)+'%';document.querySelector('.progress').setAttribute('aria-valuenow',String(Math.round(p)));$('speed').textContent=s.speed?`Velocidade ${s.speed}`:'';$('eta').textContent=s.eta?`Tempo ${s.eta}`:'';$('error').textContent=s.error||'';$('error').style.display=s.error?'block':'none';const busy=s.state==='working';$('cancel').disabled=!busy;$('start').disabled=busy}
+async function poll(){try{const r=await fetch(API+'/api/status',{cache:'no-store'});if(r.ok)render(await r.json())}catch(_){}setTimeout(poll,500)}
+window.addEventListener('pywebviewready',async()=>{const initial=await py('initial');$('output').value=initial.output_dir;$('version').textContent='v'+initial.version;poll()});
+</script>
+</body>
+</html>
