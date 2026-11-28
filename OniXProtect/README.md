@@ -13,7 +13,39 @@
 
 </div>
 
+<div align="center">
+
 ![OniXProtect interface](screenshot.png)
+
+</div>
+
+## 🧠 O que é e para que serve
+
+**Português**
+
+O OniXProtect é um **painel de segurança local** com três módulos independentes: **Shield** (watchdog de processos), **Watcher** (monitorização de ficheiros e alertas) e **System** (métricas em tempo real). Corre em segundo plano na máquina e mostra tudo numa janela desktop — sem enviar dados para a nuvem.
+
+Serve para:
+- Vigiar processos e reagir a regras configuráveis (Shield);
+- Detectar alterações em pastas/ficheiros e gerar alertas (Watcher);
+- Ver CPU, RAM, GPU, VRAM, rede e temperaturas num único ecrã (System);
+- Estender a app com plugins em `Data/Plugins/<nome>/`, cada um com `plugin.json`, UI e backend próprios;
+- Confiar apenas em plugins assinados — o loader verifica assinatura Ed25519 e hashes SHA-256 antes de carregar.
+
+Os logs ficam em `Data/Logs/` e os relatórios em `Data/Reports/`. As chaves privadas de assinatura **não** são distribuídas: são geradas localmente no primeiro arranque.
+
+**English**
+
+OniXProtect is a **local security dashboard** with three independent modules: **Shield** (process watchdog), **Watcher** (file monitoring and alerts) and **System** (real-time metrics). It runs in the background and shows everything in one desktop window — no cloud upload.
+
+Use it to:
+- Watch processes and react to configurable rules (Shield);
+- Detect changes in folders/files and raise alerts (Watcher);
+- See CPU, RAM, GPU, VRAM, network and temperatures in one screen (System);
+- Extend the app with plugins in `Data/Plugins/<name>/`, each with its own `plugin.json`, UI and backend;
+- Trust only signed plugins — the loader verifies the Ed25519 signature and SHA-256 hashes before loading.
+
+Logs live in `Data/Logs/`, reports in `Data/Reports/`. Signing private keys are **not** shipped: they are generated locally on first run.
 
 ---
 
