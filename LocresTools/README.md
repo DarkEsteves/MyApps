@@ -20,7 +20,39 @@
 
 
 
+<div align="center">
+
 ![LocresTools interface](screenshot.png)
+
+</div>
+
+## 🧠 O que é e para que serve
+
+**Português**
+
+O LocresTools é uma ferramenta para **traduzir e gerir ficheiros `.locres` de jogos Unreal Engine 4**. Ficheiros `.locres` guardam todas as strings de texto de um jogo (interface, diálogos, itens); editá-los à mão é lento e propenso a erros. Esta app abre esses ficheiros numa tabela, deixa exportar para CSV, editar, comparar com outra versão e voltar a gerar o `.locres`.
+
+Serve para:
+- Traduzir um jogo (por exemplo, Icarus) para português ou outro idioma;
+--exportar LOCRES → CSV e importar de volta;
+- Comparar duas versões de um ficheiro para ver o que mudou;
+- Editar entradas inline com duplo clique, com pesquisa, filtros e cores por estado;
+- Juntar dois `.locres` (aba Merge) e inserir traduções nas posições do CSV de referência.
+
+Tudo em PT/EN, com temas visuais, geometry guardada e logs de sessão. Desde a v1.3 que é open-source.
+
+**English**
+
+LocresTools is a tool for **translating and managing `.locres` files from Unreal Engine 4 games**. `.locres` files hold every text string in a game (UI, dialogue, items); editing them by hand is slow and error-prone. This app opens them in a table, exports to CSV, edits, compares against another version and regenerates the `.locres`.
+
+Use it to:
+- Translate a game (e.g. Icarus) into Portuguese or another language;
+- Export LOCRES → CSV and import back;
+- Compare two versions of a file to see what changed;
+- Edit entries inline with double-click, with search, filters and colour-coded states;
+- Merge two `.locres` files (Merge tab) and insert translations at reference CSV positions.
+
+Full PT/EN support, visual themes, saved window geometry and session logs. Open-source since v1.3.
 
 ---
 
