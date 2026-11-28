@@ -1,0 +1,41 @@
+v1.8 — 2026-05-22
+
+✨ Novidades
+
+  • Modo Botão Transparente — subopção do Style 2; botões sem fundo,
+    hover subtil com texto mais claro
+  • Botão de saída (⏏) na sidebar em Style 2
+  • Sidebar — botões de aba com cores específicas por aba
+
+🔄 Actualizações
+
+  • Style 1 / Style 2 — separação clara dos dois modos visuais
+  • Toolbar do Editor reorganizada em Style 2
+  • Subopções do Style 2 só activas quando Style 2 está ligado
+
+🐛 Bugfixes
+
+  • Registo de widgets transparentes corrigido em todos os painéis
+  • Hover e estados de botão em Modo Transparente estabilizados
+
+──────────────────────────────────────────────────
+
+v1.8 — 2026-05-22
+
+✨ New Features
+
+  • Transparent Button Mode — Style 2 sub-option; buttons without background,
+    subtle hover with lighter text
+  • Exit button (⏏) in the Style 2 sidebar
+  • Sidebar — tab buttons with individual colours per tab
+
+🔄 Updates
+
+  • Style 1 / Style 2 — clear separation of both visual modes
+  • Editor toolbar reorganised in Style 2
+  • Style 2 sub-options only active when Style 2 is enabled
+
+🐛 Bugfixes
+
+  • Transparent widget registration fixed across all panels
+  • Hover and button states in Transparent Mode stabilised
