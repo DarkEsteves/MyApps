@@ -1,0 +1,39 @@
+v1.6 — 2026-05-21
+
+✨ Novidades
+
+  • add_tip() — função global de tooltip temático com seguimento do rato
+  • Checkbox "Inserir nas posições do CSV de referência" no painel Editor
+  • Posicionamento preciso dos widgets com sticky e margem fixa
+
+🔄 Actualizações
+
+  • Todos os cards convertidos para grid layout
+  • Sistema de temas expandido com novas chaves de personalização
+  • Tema Gruvbox Dark melhorado
+
+🐛 Bugfixes
+
+  • Janela de Definições — auto-fit e ícone corrigidos
+  • Botão Info desactivado quando Definições está aberto
+
+──────────────────────────────────────────────────
+
+v1.6 — 2026-05-21
+
+✨ New Features
+
+  • add_tip() — global themed tooltip function with mouse tracking
+  • "Insert at reference CSV positions" checkbox in the Editor panel
+  • Precise widget positioning with sticky and fixed margin
+
+🔄 Updates
+
+  • All cards converted to grid layout
+  • Expanded theme system with new customisation keys
+  • Gruvbox Dark theme improved
+
+🐛 Bugfixes
+
+  • Settings window — auto-fit and icon fixed
+  • Info button disabled when Settings is open
