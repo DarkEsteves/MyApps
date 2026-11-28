@@ -1,0 +1,133 @@
+v2.0 — em desenvolvimento (última actualização: 2026-06-07)
+
+✨ Novidades
+
+  • Diálogo "Substituir" no Editor — encontra e substitui texto em source/target,
+    com opções de maiúsculas, palavra completa e célula inteira; Substituir
+    Tudo, Substituir Seguinte, Limpar
+  • clonarX — botão ✕ em todos os cards de ficheiro (Editor cards 1-3, Merge A/B,
+    Comparar A/B, Importar LOCRES/CSV/Saída): limpa o caminho e os dados
+    associados sem confirmação
+  • Estado inteligente de botões no Editor — Desfazer, Desfazer Tudo, Guardar
+    Como, Exportar Modificadas/Seleccionadas e Reordenar por Referência activam
+    e desactivam automaticamente conforme o estado real dos dados
+  • Importar/LOCRES de saída — a ordem das entradas segue agora a ordem do CSV
+    de tradução; entradas extra do LOCRES original ficam no fim, sem se perderem
+  • Importar — entradas novas (inseridas pelo CSV) ficam destacadas a laranja
+    na tabela, mesmo quando seleccionadas
+  • Validação de ficheiros LOCRES (_validate_locres) antes de qualquer
+    operação de leitura/escrita — mensagens de erro claras em vez de crash
+  • Log de sessão por arranque (Data/Logs/Info/session_*.log, máx. 10
+    ficheiros) — regista todas as operações de carregar/guardar/comparar/merge
+  • Cores das tabelas controladas pelo tema — 10 novas chaves tbl_* (fundo,
+    texto, cabeçalhos, linhas alternadas, selecções) aplicadas a todos os
+    33 temas
+  • Janela "Opções de Lista" — clique direito em qualquer tabela (Editor,
+    Comparar, Importar, Referência, Merge) abre uma janela com 4 separadores
+    (Linhas, Cabeçalhos, Colunas, Outros) para personalizar fonte, tamanho,
+    estilo, altura de linha, largura/alinhamento/visibilidade de colunas e
+    cursor — configurações guardadas por tabela e aplicadas automaticamente
+    no arranque
+
+🔄 Actualizações
+
+  • Definições — radiobuttons de Estilo (1/2) em coluna vertical
+  • Definições — secção Actualizações com "Versão instalada" em cima e
+    "Versão disponível" em baixo; botão Verificar Actualizações centrado
+  • Definições — cores dos botões Aplicar/Sair passaram a ser lidas do tema
+    (novas chaves settings_apply_*/settings_exit_*)
+  • Botão Info mantém o modo transparente correctamente ao fechar Definições
+  • Style 2 — tamanhos de ícone ajustados nos grupos Importar/Comparar/Merge;
+    Style 1 e Style 2 passaram a partilhar o mesmo layout base dos botões
+  • Style 2 — botão fixo "Reordenar por Referência" e divider ocultos
+    (mantém-se apenas a versão no grupo lateral)
+  • Botões de acção (grupoimportar/comparar/merge) com fonte 12 em Style 1
+  • Aba Comparar — radiobuttons de filtro (Tudo/Só A/Só B/Diferentes) agora
+    filtram a tabela de facto, e ficam desactivados até existir uma comparação
+  • Aba Comparar — Exportar respeita o filtro activo (radiobutton + pesquisa)
+  • Editor — toolbar principal (com Procurar/Substituir e barra de estado)
+    movida para dentro do card "CSV Carregado"
+  • Search/Replace do Editor desactivados sem CSV carregado
+  • Parser de temas passou a ler ficheiros .ini com BOM (UTF-8 com assinatura)
+
+🐛 Bugfixes
+
+  • Correcção de crash no arranque relacionado com Style 2/Modo Transparente
+    (icons_only)
+  • Aba Comparar — hotkeys/filtros escondidos atrás da tabela; ctool duplicado
+  • _validate_csv aplicada de forma consistente em Importar, Comparar e Editor
+  • "Localizar" (Ctrl+F) no Editor não encontrava texto — bug crítico em que a
+    variável de resultado nunca era definida com as opções por defeito; agora
+    procura em todas as linhas (mesmo as escondidas por filtros) e mostra-as
+  • Botão ✕ (limpar) da aba Comparar com a mesma altura dos restantes botões
+  • save_settings() deixou de apagar as configurações de tabelas (table_*) ao
+    gravar as definições gerais — bug crítico de persistência
+  • Removido bloco de diagnóstico temporário deixado no processo de
+    importação de CSV para LOCRES
+
+──────────────────────────────────────────────────
+
+v2.0 — in development (last updated: 2026-06-07)
+
+✨ New Features
+
+  • "Replace" dialog in the Editor — find and replace text in source/target,
+    with match case, whole word and entire cell options; Replace All,
+    Replace Next, Clear
+  • clonarX — ✕ button on every file card (Editor cards 1-3, Merge A/B,
+    Compare A/B, Import LOCRES/CSV/Output): clears the path and associated
+    data without confirmation
+  • Smart button states in the Editor — Undo, Undo All, Save As, Export
+    Modified/Selected and Reorder by Reference now enable/disable
+    automatically based on the actual data state
+  • Import / output LOCRES — entry order now follows the translation CSV
+    order; extra entries from the original LOCRES are kept at the end,
+    nothing is lost
+  • Import — new entries (inserted from the CSV) are highlighted in orange
+    in the table, even when selected
+  • LOCRES file validation (_validate_locres) before any read/write
+    operation — clear error messages instead of silent crashes
+  • Per-launch session log (Data/Logs/Info/session_*.log, max 10 files) —
+    records every load/save/compare/merge operation
+  • Theme-driven table colours — 10 new tbl_* keys (background, text,
+    headers, alternating rows, selections) applied across all 33 themes
+  • "List Options" window — right-click any table (Editor, Compare, Import,
+    Reference, Merge) to open a 4-tab window (Rows, Headers, Columns, Other)
+    for customising font, size, style, row height, column
+    width/alignment/visibility and cursor — settings are saved per table and
+    applied automatically on startup
+
+🔄 Updates
+
+  • Settings — Style 1/2 radio buttons arranged in a vertical column
+  • Settings — Updates section with "Installed version" on top and
+    "Available version" below; Check for Updates button centred
+  • Settings — Apply/Exit button colours now read from the theme (new
+    settings_apply_*/settings_exit_* keys)
+  • Info button now keeps Transparent Mode correctly when Settings closes
+  • Style 2 — icon sizes adjusted for the Import/Compare/Merge groups;
+    Style 1 and Style 2 now share the same base button layout
+  • Style 2 — the fixed "Reorder by Reference" button and its divider are
+    hidden (the side-group version remains)
+  • Action buttons (import/compare/merge groups) use font size 12 in Style 1
+  • Compare tab — filter radio buttons (All/Only A/Only B/Different) now
+    actually filter the table, and stay disabled until a comparison exists
+  • Compare tab — Export respects the active filter (radio button + search)
+  • Editor — main toolbar (Find/Replace and status bar) moved inside the
+    "CSV Loaded" card
+  • Editor Search/Replace disabled when no CSV is loaded
+  • Theme parser now reads .ini files with a BOM (UTF-8 with signature)
+
+🐛 Bugfixes
+
+  • Fixed a startup crash related to Style 2/Transparent Mode (icons_only)
+  • Compare tab — hotkeys/filters hidden behind the table; duplicate ctool
+  • _validate_csv applied consistently in Import, Compare and Editor
+  • "Find" (Ctrl+F) in the Editor wasn't finding text — critical bug where the
+    result variable was never set with default options; it now searches all
+    rows (including ones hidden by filters) and reveals them
+  • Compare tab's ✕ (clear) button now matches the height of other buttons
+  • save_settings() no longer wipes table-specific settings (table_*) when
+    saving general settings — critical persistence bug
+  • Removed leftover temporary debug block from the CSV-to-LOCRES import
+    process
