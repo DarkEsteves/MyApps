@@ -64,15 +64,15 @@ Todas as versões são open-source. Cada versão tem uma Release no GitHub com n
 
 | Versão | Download | Código-fonte |
 |--------|----------|--------------|
-| v1.3 | [⬇ ZIP](https://github.com/DarkEsteves/LocresTools/releases/download/v1.3/LocresTools-v1.3.zip) | [📄 Source](https://github.com/DarkEsteves/LocresTools/tree/master/Source) |
-| v1.4 | [⬇ Notes](https://github.com/DarkEsteves/LocresTools/releases/tag/v1.4) | [📄 Source](https://github.com/DarkEsteves/LocresTools/tree/master/Source) |
-| v1.5 | [⬇ Notes](https://github.com/DarkEsteves/LocresTools/releases/tag/v1.5) | [📄 Source](https://github.com/DarkEsteves/LocresTools/tree/master/Source) |
-| v1.6 | [⬇ Notes](https://github.com/DarkEsteves/LocresTools/releases/tag/v1.6) | [📄 Source](https://github.com/DarkEsteves/LocresTools/tree/master/Source) |
-| v1.7 | [⬇ Notes](https://github.com/DarkEsteves/LocresTools/releases/tag/v1.7) | [📄 Source](https://github.com/DarkEsteves/LocresTools/tree/master/Source) |
-| v1.8 | [⬇ Notes](https://github.com/DarkEsteves/LocresTools/releases/tag/v1.8) | [📄 Source](https://github.com/DarkEsteves/LocresTools/tree/master/Source) |
-| v1.8.5 | [⬇ Notes](https://github.com/DarkEsteves/LocresTools/releases/tag/v1.8.5) | [📄 Source](https://github.com/DarkEsteves/LocresTools/tree/master/Source) |
-| v1.9 | [⬇ ZIP](https://github.com/DarkEsteves/LocresTools/releases/download/v1.9/LocresTools-v1.9.zip) | [📄 Source](https://github.com/DarkEsteves/LocresTools/tree/master/Source) |
-| v2.0 (dev) | — | [📄 Source](https://github.com/DarkEsteves/LocresTools/tree/master/Source) |
+| v1.3 | [⬇ ZIP](https://github.com/DarkEsteves/MyApps/releases/download/LocresTools-v1.3/LocresTools-v1.3.zip) | [📄 Source](https://github.com/DarkEsteves/MyApps/tree/main/LocresTools/Source) |
+| v1.4 | [⬇ Notes](https://github.com/DarkEsteves/MyApps/releases/tag/LocresTools-v1.4) | [📄 Source](https://github.com/DarkEsteves/MyApps/tree/main/LocresTools/Source) |
+| v1.5 | [⬇ Notes](https://github.com/DarkEsteves/MyApps/releases/tag/LocresTools-v1.5) | [📄 Source](https://github.com/DarkEsteves/MyApps/tree/main/LocresTools/Source) |
+| v1.6 | [⬇ Notes](https://github.com/DarkEsteves/MyApps/releases/tag/LocresTools-v1.6) | [📄 Source](https://github.com/DarkEsteves/MyApps/tree/main/LocresTools/Source) |
+| v1.7 | [⬇ Notes](https://github.com/DarkEsteves/MyApps/releases/tag/LocresTools-v1.7) | [📄 Source](https://github.com/DarkEsteves/MyApps/tree/main/LocresTools/Source) |
+| v1.8 | [⬇ Notes](https://github.com/DarkEsteves/MyApps/releases/tag/LocresTools-v1.8) | [📄 Source](https://github.com/DarkEsteves/MyApps/tree/main/LocresTools/Source) |
+| v1.8.5 | [⬇ Notes](https://github.com/DarkEsteves/MyApps/releases/tag/LocresTools-v1.8.5) | [📄 Source](https://github.com/DarkEsteves/MyApps/tree/main/LocresTools/Source) |
+| v1.9 | [⬇ ZIP](https://github.com/DarkEsteves/MyApps/releases/download/LocresTools-v1.9/LocresTools-v1.9.zip) | [📄 Source](https://github.com/DarkEsteves/MyApps/tree/main/LocresTools/Source) |
+| v2.0 (dev) | — | [📄 Source](https://github.com/DarkEsteves/MyApps/tree/main/LocresTools/Source) |
 
 
 > As versões v1.4–v1.8.5 partilham o source evolutivo do repo; cada Release inclui as notas da versão correspondente.
