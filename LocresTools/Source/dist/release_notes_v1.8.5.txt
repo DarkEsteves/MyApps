@@ -1,0 +1,37 @@
+v1.8.5 — 2026-05-23
+
+✨ Novidades
+
+  • (nenhuma nova funcionalidade nesta versão — apenas reorganização de layout)
+
+🔄 Actualizações
+
+  • Aba Importar — botões de acção reposicionados:
+    o frame com os botões passou para a coluna ao lado dos 3 cards de ficheiro
+  • Botões "Gerar LOCRES" e "Exportar CSV" passaram a layout vertical —
+    "Gerar LOCRES" no topo, "Exportar CSV" no fundo, afastados nas pontas
+  • A tabela (PanedWindow) passou a ocupar as duas colunas da aba
+
+🐛 Bugfixes
+
+  • (nenhuma correcção de bug nesta versão)
+
+──────────────────────────────────────────────────
+
+v1.8.5 — 2026-05-23
+
+✨ New Features
+
+  • (no new features in this version — layout reorganisation only)
+
+🔄 Updates
+
+  • Import tab — action buttons repositioned:
+    the button frame moved to the column beside the 3 file cards
+  • "Generate LOCRES" and "Export CSV" buttons switched to a vertical layout —
+    "Generate LOCRES" at the top, "Export CSV" at the bottom, spread to the ends
+  • The table (PanedWindow) now spans both columns of the tab
+
+🐛 Bugfixes
+
+  • (no bug fixes in this version)
