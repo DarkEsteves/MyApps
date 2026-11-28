@@ -1,0 +1,53 @@
+v1.4 — 2026-05-16
+
+✨ Novidades
+
+  • Exportar LOCRES → CSV — nova função na aba Importar
+  • Aba Comparar remodelada — colunas Source/Target, filtros por cor
+  • Novo sistema de botões (mkbtn_c, mkradio_c) com cores temáticas
+  • Botão "Importar no Editor" — importa entradas do Comparar para o Editor
+  • Editor CSV — layout com 3 cards de ficheiro (CSV, Comparação, Referência)
+  • Editor CSV — edição inline com duplo-clique (Enter confirma, Esc cancela)
+  • Toolbar e painel de hotkeys no Editor CSV
+  • Auto-update via GitHub Releases
+  • Discord Rich Presence
+  • 14 temas visuais com carregamento dinâmico
+
+🔄 Actualizações
+
+  • Coluna "Situação" removida da aba Comparar (cor da linha indica estado)
+  • Geometria da janela guardada entre sessões
+  • Sincronização bidirecional Editor ↔ Referência
+
+🐛 Bugfixes
+
+  • _c_browse estava absorvido no corpo de _c_import_to_editor — corrigido
+  • Múltiplas correcções de estabilidade no Editor CSV
+
+──────────────────────────────────────────────────
+
+v1.4 — 2026-05-16
+
+✨ New Features
+
+  • Export LOCRES → CSV — new function in the Import tab
+  • Compare tab redesigned — Source/Target columns, colour-based filters
+  • New button system (mkbtn_c, mkradio_c) with themed colours
+  • "Import to Editor" button — imports Compare entries into the Editor
+  • CSV Editor — 3-card file layout (CSV, Comparison, Reference)
+  • CSV Editor — inline editing with double-click (Enter confirms, Esc cancels)
+  • Toolbar and hotkey panel in the CSV Editor
+  • Auto-update via GitHub Releases
+  • Discord Rich Presence
+  • 14 visual themes with dynamic loading
+
+🔄 Updates
+
+  • "Status" column removed from Compare tab (row colour indicates state)
+  • Window geometry saved between sessions
+  • Bidirectional sync Editor ↔ Reference
+
+🐛 Bugfixes
+
+  • _c_browse was absorbed inside _c_import_to_editor body — fixed
+  • Multiple stability fixes in the CSV Editor
