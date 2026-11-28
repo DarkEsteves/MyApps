@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 # MediaForge
 
@@ -13,7 +13,37 @@
 
 </div>
 
+<div align="center">
+
 ![MediaForge interface](screenshot.png)
+
+</div>
+
+## 🧠 O que é e para que serve
+
+**Português**
+
+O MediaForge é uma aplicação desktop para **descarregar vídeos/áudio de URLs** e **converter ficheiros locais**, tudo numa janela própria — não abre o browser. Por baixo usa `yt-dlp` para obter o conteúdo de sites compatíveis (YouTube, Vimeo, TikTok, etc.) e `FFmpeg` para converter e juntar áudio ao vídeo.
+
+Serve para, por exemplo:
+- Guardar um vídeo do YouTube em MP4 com a qualidade escolhida;
+- Extrair só o áudio de um vídeo para MP3, M4A, FLAC, WAV ou Opus;
+- Converter um ficheiro que já tens no PC para outro formato (MP4, MKV, WebM, MOV);
+- Acompanhar progresso, velocidade e tempo estimado, e cancelar a transferência a meio.
+
+A app corre localmente com uma API restrita a `127.0.0.1:47821` (saúde, estado e cancelamento). É portátil: basta a pasta `dist` completa com `tools/ffmpeg.exe`. O utilizador deve respeitar direitos de autor e os termos do serviço de origem.
+
+**English**
+
+MediaForge is a desktop app for **downloading video/audio from URLs** and **converting local files**, in its own window — no browser. It uses `yt-dlp` to fetch content from compatible sites (YouTube, Vimeo, TikTok, etc.) and `FFmpeg` to convert and merge audio into video.
+
+Use it to:
+- Save a YouTube video as MP4 at the quality you pick;
+- Extract only the audio to MP3, M4A, FLAC, WAV or Opus;
+- Convert a file already on your PC to another format (MP4, MKV, WebM, MOV);
+- Track progress, speed and ETA, and cancel a transfer mid-way.
+
+It runs locally with an API bound to `127.0.0.1:47821` (health, status, cancel). Portable: just ship the full `dist` folder with `tools/ffmpeg.exe`. Users are responsible for copyright and the source service's terms.
 
 ---
 
