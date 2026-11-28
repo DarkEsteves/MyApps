@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # MediaForge
 
@@ -19,9 +19,9 @@
 
 | Ficheiro | Tamanho | Descrição |
 |----------|---------|-----------|
-| [MediaForge-v1.0.0-portable.zip](Release/MediaForge-v1.0.0-portable.zip) | ~195 MB | Portátil completo (exe + FFmpeg + ffprobe) |
-| [MediaForge-v1.0.0-portable-lite.7z](Release/MediaForge-v1.0.0-portable-lite.7z) | ~52 MB | Versão lite (exe + FFmpeg) |
-| [MediaForge-v1.0.0-portable-lite-under50.7z](Release/MediaForge-v1.0.0-portable-lite-under50.7z) | ~47 MB | Lite comprimido ao máximo |
+| [MediaForge-v1.0.0-portable.zip](https://github.com/DarkEsteves/MyApps/releases/download/MediaForge-v1.0.0/MediaForge-v1.0.0-portable.zip) | ~195 MB | Portátil completo (exe + FFmpeg + ffprobe) |
+| [MediaForge-v1.0.0-portable-lite.7z](https://github.com/DarkEsteves/MyApps/releases/download/MediaForge-v1.0.0/MediaForge-v1.0.0-portable-lite.7z) | ~52 MB | Versão lite (exe + FFmpeg) |
+| [MediaForge-v1.0.0-portable-lite-under50.7z](https://github.com/DarkEsteves/MyApps/releases/download/MediaForge-v1.0.0/MediaForge-v1.0.0-portable-lite-under50.7z) | ~47 MB | Lite comprimido ao máximo |
 
 > Extrair a pasta completa. O `MediaForge.exe` precisa da subpasta `tools` com `ffmpeg.exe`.
 
