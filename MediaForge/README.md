@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 # MediaForge
 
@@ -34,7 +34,7 @@ cd Source
 build.bat
 ```
 
-Requer Python 3.14 (projecto em `G:\Python\python.exe`), PyInstaller, `webview` e `yt-dlp`.
+Requer Python 3.14, PyInstaller, `webview` e `yt-dlp`.
 
 ---
 
@@ -66,8 +66,8 @@ O utilizador é responsável por respeitar direitos de autor e termos do serviç
 
 ```bash
 cd Source
-"G:\Python\python.exe" -m py_compile app.py
-"G:\Python\python.exe" -m PyInstaller MediaForge.spec
+python -m py_compile app.py
+python -m PyInstaller MediaForge.spec
 ```
 
 <div align="center"><sub>DarkEsteves · MIT</sub></div>
