@@ -1,0 +1,41 @@
+v1.7 — 2026-05-22
+
+✨ Novidades
+
+  • Style 2 (Modo Botão) — sidebar de navegação + botões só com ícones
+  • Sistema de registos _reg completo — todos os botões, radios e checkboxes cobertos
+  • Tooltips seguem a ponta do rato em tempo real
+  • Crash log — captura erros de arranque e excepções não tratadas
+
+🔄 Actualizações
+
+  • Botões Definições + Info redesenhados e reduzidos no header
+  • Botões da aba Comparar com dimensões igualadas ao Editor
+  • Modo Botão renomeado de "Modo Compacto" para "Modo Botão"
+
+🐛 Bugfixes
+
+  • Correcções de sincronização Editor ↔ Referência
+  • Painel de referência — tooltips corrigidos
+
+──────────────────────────────────────────────────
+
+v1.7 — 2026-05-22
+
+✨ New Features
+
+  • Style 2 (Button Mode) — navigation sidebar + icon-only buttons
+  • Complete _reg registration system — all buttons, radios and checkboxes covered
+  • Tooltips follow the mouse cursor in real time
+  • Crash log — captures startup errors and unhandled exceptions
+
+🔄 Updates
+
+  • Settings + Info buttons redesigned and reduced in the header
+  • Compare tab buttons sized to match the Editor toolbar
+  • Button Mode renamed from "Compact Mode" to "Button Mode"
+
+🐛 Bugfixes
+
+  • Editor ↔ Reference sync fixes
+  • Reference panel — tooltip fixes
